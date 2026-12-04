@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>UZG AMIDA — UZG AMIDA LOTTERY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Rajdhani:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f1d27a;--radius:14px}
+html[data-theme="dark"]{--bg:#060a15;--bg2:#0a1122;--panel:#0e1730;--panel2:#0b1328;--line:#26335c;--linesoft:#1a2547;--text:#eef1f8;--muted:#9aa7c7;--faint:#6b78a0;--input:#0a1226;--slot:rgba(212,175,55,.16);--winbg:rgba(212,175,55,.15);--shadow:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}
+html[data-theme="light"]{--bg:#f3efe3;--bg2:#eae3cf;--panel:#ffffff;--panel2:#faf7ec;--line:#c6bb9c;--linesoft:#ded5bd;--text:#182238;--muted:#55617f;--faint:#8b93a8;--input:#fffdf6;--slot:rgba(160,124,20,.18);--winbg:rgba(212,175,55,.22);--shadow:0 8px 24px rgba(90,75,30,.14);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--text);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 56px}
+button,[role="button"],select,input,textarea{font:inherit}
+button,select,input:not([type="checkbox"]),textarea{ min-height:44px }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold-dim,#8a6d1f);background:linear-gradient(180deg,#e8c95c,#c39a26);color:#191203;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;min-height:46px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn-danger{background:transparent;color:#ff8080;border:1px solid #7a3038}
+html[data-theme="light"] .btn-danger{color:#b02a30;border-color:#d8a3a6}
+input[type="text"],input[type="password"],input[type="number"],input[type="datetime-local"],input[type="url"],select,textarea{width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical}
+label.flabel{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.02em}
+.card{background:var(--panel);border:1px solid var(--linesoft);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:900}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 6px}
+.num{font-family:"Rajdhani",sans-serif}
+header.brand{padding:26px 4px 4px;text-align:center}
+.logo{font-family:"Cinzel",serif;font-weight:800;font-size:52px;letter-spacing:.22em;color:var(--gold);line-height:1;text-shadow:0 2px 18px rgba(212,175,55,.25);padding-left:.22em}
+.logo-rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:10px auto 8px;max-width:420px}
+.logo-rule::before,.logo-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold));display:block}
+.logo-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.logo-rule span{font-family:"Rajdhani",sans-serif;letter-spacing:.34em;font-size:12px;color:var(--muted);padding-left:.34em}
+h1.appname{font-family:"Rajdhani",sans-serif;font-size:24px;letter-spacing:.18em;margin:2px 0 0;font-weight:700}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.badge{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:3px 12px;font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.14em;font-size:13px}
+html[data-theme="light"] .badge{color:#8a6d1f}
+.badge.plain{border-color:var(--line);color:var(--muted)}
+.controls{display:flex;gap:10px;margin-top:18px}
+.controls select{flex:1}
+.controls .btn{flex:0 0 auto}
+.status-pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+.status-pill.open{border-color:var(--gold);color:var(--gold2)}
+html[data-theme="light"] .status-pill.open{color:#8a6d1f}
+.status-pill.final{border-color:#37d99a;color:#37d99a}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.kv .cell{background:var(--panel2);border:1px solid var(--linesoft);border-radius:10px;padding:10px;text-align:center}
+.kv .cell b{display:block;font-size:22px;font-family:"Rajdhani",sans-serif;color:var(--gold)}
+html[data-theme="light"] .kv .cell b{color:#8a6d1f}
+.kv .cell span{font-size:11.5px;color:var(--muted)}
+.times{margin-top:12px;font-size:13px;color:var(--muted)}
+.times b{color:var(--text)}
+.msg{margin-top:10px;background:var(--winbg);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap}
+.step{margin-top:16px}
+.step h3{font-size:13px;margin:0 0 8px;color:var(--gold2);letter-spacing:.06em}
+html[data-theme="light"] .step h3{color:#8a6d1f}
+.lines{display:flex;flex-wrap:wrap;gap:8px}
+.linebtn{min-width:46px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:"Rajdhani",sans-serif;font-weight:700;font-size:17px;cursor:pointer;padding:6px}
+.linebtn small{display:block;font-size:10px;font-weight:500;color:var(--muted);max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linebtn.sel{border-color:var(--gold);background:var(--winbg);color:var(--gold2)}
+html[data-theme="light"] .linebtn.sel{color:#8a6d1f}
+.linebtn:disabled{opacity:.38;cursor:not-allowed}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.err{color:#ff8080;font-size:13px;margin-top:8px;min-height:1.2em}
+html[data-theme="light"] .err{color:#b02a30}
+#ladderWrap{overflow:hidden}
+#ladderSvg{width:100%;height:auto;display:block}
+.slot{fill:var(--slot);stroke:var(--gold);stroke-width:1;stroke-dasharray:4 3;cursor:pointer}
+.slot:hover{fill:rgba(212,175,55,.35)}
+.slot.picked{fill:var(--gold);stroke:var(--gold2)}
+.vline{stroke:var(--muted);stroke-width:3}
+.rung{stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.trace{fill:none;stroke:#ff5d47;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:6 0}
+.topname{font-size:11px;fill:var(--text);font-weight:700}
+.botlabel{font-size:11.5px;font-weight:700}
+table.list{width:100%;border-collapse:collapse;font-size:13.5px}
+table.list th,table.list td{padding:8px 6px;border-bottom:1px solid var(--linesoft);text-align:left;vertical-align:top}
+table.list th{color:var(--muted);font-size:12px}
+.win-tag{display:inline-block;background:var(--gold);color:#191203;font-weight:700;border-radius:6px;padding:1px 8px;font-size:12px}
+.lose-tag{color:var(--faint);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-weight:600;font-size:13.5px}
+.tab.sel{border-color:var(--gold);background:var(--winbg);color:var(--gold2)}
+html[data-theme="light"] .tab.sel{color:#8a6d1f}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:36px}
+footer{margin-top:26px;color:var(--faint);font-size:12px;text-align:center;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#101a36;color:#fff;border:1px solid var(--gold);padding:10px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
+.modal.show{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:420px;width:100%}
+.winbanner{margin-top:14px;text-align:center;border:1px solid var(--gold);background:var(--winbg);border-radius:12px;padding:14px;font-weight:900;font-size:17px}
+[dir="rtl"] .logo,[dir="rtl"] .logo-rule span{letter-spacing:.1em}
+@media (max-width:560px){.logo{font-size:40px}.kv{grid-template-columns:1fr 1fr 1fr}.card{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" width="0" height="0" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo">UZG</div>
+    <div class="logo-rule"><span>SERVER 472</span></div>
+    <h1 class="appname">UZG AMIDA LOTTERY</h1>
+    <div class="badges">
+      <span class="badge">SERVER 472</span>
+      <span class="badge plain" data-i18n="hostBadge">HOST: AKAMAMUSHI</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <select id="langSel" aria-label="Language"></select>
+    <button class="btn btn-ghost" id="themeBtn" type="button">🌙 / ☀️</button>
+  </div>
+
+  <!-- Event overview -->
+  <section class="card" id="eventCard">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+      <h2 id="evTitle">—</h2>
+      <span class="status-pill" id="evStatus">—</span>
+    </div>
+    <p class="sub" data-i18n="eventSub">UZG alliance lottery</p>
+    <div class="times" id="evTimes"></div>
+    <div class="kv">
+      <div class="cell"><b class="num" id="kvTotal">0</b><span data-i18n="kvLines">Lines</span></div>
+      <div class="cell"><b class="num" id="kvWin">0</b><span data-i18n="kvWins">Winning lines</span></div>
+      <div class="cell"><b class="num" id="kvJoined">0</b><span data-i18n="kvJoined">Entries</span></div>
+    </div>
+    <div class="msg" id="evMsg" style="display:none"></div>
+    <div id="myResult"></div>
+    <p class="hint" id="liveMode" style="margin-top:10px"></p>
+  </section>
+
+  <!-- Join -->
+  <section class="card" id="joinCard">
+    <h2 data-i18n="joinTitle">Join the lottery</h2>
+    <p class="sub" data-i18n="joinSub">Enter your in-game player name, pick a free line, and add one horizontal rung.</p>
+
+    <div class="step">
+      <h3 data-i18n="step1">STEP 1 · Your player name</h3>
+      <input type="text" id="nameInput" maxlength="30" autocomplete="nickname">
+      <p class="hint" data-i18n="nameHint">Use the exact player name you use in Last War. It is saved on this device for next time.</p>
+    </div>
+
+    <div class="step">
+      <h3 data-i18n="step2">STEP 2 · Choose a free vertical line</h3>
+      <div class="lines" id="lineBtns"></div>
+    </div>
+
+    <div class="step">
+      <h3 data-i18n="step3">STEP 3 · Tap the ladder below to place your one horizontal rung</h3>
+      <p class="hint" data-i18n="rungHint">Tap a gold dashed slot between two lines. One rung per player.</p>
+    </div>
+
+    <div class="err" id="joinErr" role="alert"></div>
+    <div class="rowbtns">
+      <button class="btn" id="joinBtn" type="button" data-i18n="joinBtn">Join with this line &amp; rung</button>
+      <button class="btn btn-ghost" id="clearPickBtn" type="button" data-i18n="clearPick">Clear selection</button>
+    </div>
+    <p class="hint" id="joinedInfo"></p>
+  </section>
+
+  <!-- Ladder -->
+  <section class="card">
+    <h2 data-i18n="ladderTitle">Amida ladder</h2>
+    <p class="sub" data-i18n="ladderSub">Everyone shares the same ladder. New entries and rungs appear here.</p>
+    <div id="ladderWrap"><svg id="ladderSvg" role="img" aria-label="Amida ladder"></svg></div>
+    <div class="rowbtns" id="traceBtns" style="display:none">
+      <button class="btn btn-ghost" id="traceMineBtn" type="button" data-i18n="traceMine">Trace my route</button>
+      <button class="btn btn-ghost" id="traceAllBtn" type="button" data-i18n="traceAll">Trace all winners</button>
+    </div>
+  </section>
+
+  <!-- Players / results -->
+  <section class="card">
+    <h2 data-i18n="playersTitle">Entries &amp; results</h2>
+    <p class="sub" id="playersSub"></p>
+    <div id="playersWrap"></div>
+    <div id="winnersBlock" style="display:none">
+      <h3 style="margin:16px 0 6px" data-i18n="winnersTitle">Winners</h3>
+      <div id="winnersList"></div>
+      <div class="rowbtns">
+        <button class="btn" id="copyWinnersBtn" type="button" data-i18n="copyWinners">Copy winners list for alliance chat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin lock (admin mode only; removed from the DOM in participant mode) -->
+  <section class="card" id="lockCard" style="display:none">
+    <h2 id="lockTitle">—</h2>
+    <p class="sub" id="lockSub"></p>
+    <div id="lockSetForm">
+      <label class="flabel" for="passNew" data-i18n="lockNewLabel">New passcode</label>
+      <input type="password" id="passNew" autocomplete="new-password">
+      <label class="flabel" for="passConfirm" data-i18n="lockConfirmLabel">Confirm passcode</label>
+      <input type="password" id="passConfirm" autocomplete="new-password">
+      <div class="err" id="lockErr1" role="alert"></div>
+      <div class="rowbtns">
+        <button class="btn" id="passSetBtn" type="button" data-i18n="lockSetBtn">Set passcode &amp; unlock</button>
+      </div>
+    </div>
+    <div id="lockEnterForm" style="display:none">
+      <label class="flabel" for="passInput" data-i18n="lockPhLabel">Passcode</label>
+      <input type="password" id="passInput" autocomplete="current-password">
+      <div class="err" id="lockErr2" role="alert"></div>
+      <div class="rowbtns">
+        <button class="btn" id="passUnlockBtn" type="button" data-i18n="lockUnlockBtn">Unlock</button>
+      </div>
+    </div>
+    <p class="hint" data-i18n="lockForgot" style="margin-top:12px"></p>
+  </section>
+
+  <!-- Share / announcement (admin only) -->
+  <section class="card" id="shareCard">
+    <h2 data-i18n="shareTitle">Announcement for alliance chat</h2>
+    <p class="sub" data-i18n="shareSub">Generated from the current lottery settings. Paste it into the alliance chat.</p>
+    <label class="flabel" for="urlInput" data-i18n="urlLabel">Participation URL (paste the link you share in chat)</label>
+    <input type="url" id="urlInput" placeholder="https://…">
+    <div class="tabs" id="shareTabs">
+      <button class="tab sel" type="button" data-mode="ja">日本語</button>
+      <button class="tab" type="button" data-mode="en">English</button>
+      <button class="tab" type="button" data-mode="both" data-i18n="tabBoth">JA + EN</button>
+      <button class="tab" type="button" data-mode="short" data-i18n="tabShort">Short (≤500)</button>
+    </div>
+    <textarea id="shareText" rows="10" readonly></textarea>
+    <p class="hint"><span id="shareCount">0</span> <span data-i18n="chars">characters</span></p>
+    <div class="rowbtns">
+      <button class="btn" id="copyShareBtn" type="button" data-i18n="copyBtn">Copy announcement</button>
+    </div>
+  </section>
+
+  <!-- Admin -->
+  <section class="card" id="adminCard">
+    <h2 data-i18n="adminTitle">Organizer settings</h2>
+    <p class="sub" data-i18n="adminSub">The host (Akamamushi) configures each lottery here.</p>
+    <label class="flabel" for="fTitle" data-i18n="fTitle">Lottery title</label>
+    <input type="text" id="fTitle" maxlength="60">
+    <label class="flabel" for="fOpen" data-i18n="fOpen">Entry opens (your local time)</label>
+    <input type="datetime-local" id="fOpen">
+    <label class="flabel" for="fClose" data-i18n="fClose">Results finalize (your local time)</label>
+    <input type="datetime-local" id="fClose">
+    <label class="flabel" for="fTotal" data-i18n="fTotal">Total lines</label>
+    <input type="number" id="fTotal" min="2" max="50" step="1">
+    <label class="flabel" for="fWinLabel" data-i18n="fWinLabel">Winning label</label>
+    <input type="text" id="fWinLabel" maxlength="20">
+    <label class="flabel" for="fWinCount" data-i18n="fWinCount">Number of winning lines</label>
+    <input type="number" id="fWinCount" min="0" max="50" step="1">
+    <label class="flabel" for="fLoseLabel" data-i18n="fLoseLabel">Losing label</label>
+    <input type="text" id="fLoseLabel" maxlength="20">
+    <label class="flabel" for="fExtra" data-i18n="fExtra">Extra prize types (optional, one per line: Label : count)</label>
+    <textarea id="fExtra" rows="2" placeholder="VIP : 2"></textarea>
+    <label class="flabel" for="fMsg" data-i18n="fMsg">Message to participants</label>
+    <textarea id="fMsg" rows="3"></textarea>
+    <div class="err" id="adminErr" role="alert"></div>
+    <div class="rowbtns">
+      <button class="btn" id="createBtn" type="button" data-i18n="createBtn">Create / update lottery</button>
+      <button class="btn btn-ghost" id="finalizeBtn" type="button" data-i18n="finalizeBtn">Finalize results now</button>
+      <button class="btn btn-danger" id="resetBtn" type="button" data-i18n="resetBtn">Reset all entries</button>
+    </div>
+    <details>
+      <summary data-i18n="sbTitle">Shared play (Supabase)</summary>
+      <p class="hint" data-i18n="sbText">Connected to the free Supabase project “uzg472-amida” (organization UZG472): the whole alliance shares one ladder, and entries and rungs sync in real time. If the connection is unavailable, the page automatically falls back to on-device demo mode. Only edit the fields below to point at a different project. The anon key is protected by Row Level Security; never paste a service_role key here.</p>
+      <label class="flabel" for="sbUrl">Supabase Project URL</label>
+      <input type="url" id="sbUrl" placeholder="https://xxxx.supabase.co">
+      <label class="flabel" for="sbKey">Supabase anon key</label>
+      <input type="text" id="sbKey" autocomplete="off">
+      <div class="rowbtns">
+        <button class="btn btn-ghost" id="sbBtn" type="button" data-i18n="sbBtn">Save connection settings</button>
+      </div>
+      <p class="hint" id="sbStatus"></p>
+    </details>
+  </section>
+
+  <footer>
+    <div data-i18n="foot1">UZG AMIDA is an unofficial fan-made tool run by alliance members for the UZG alliance on Server 472.</div>
+    <div data-i18n="foot2">It is not affiliated with, endorsed by, or operated by the developer or publisher of Last War: Survival. No official logos or copyrighted assets are used.</div>
+    <div style="margin-top:6px">LAST WAR 472 ｜ UZG — HOST: <span data-i18n="hostName">Akamamushi</span></div>
+  </footer>
+</div>
+
+<div class="modal" id="resetModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h3 style="margin-top:0" data-i18n="resetQ">Reset everything?</h3>
+    <p data-i18n="resetText">All entries and rungs for the current lottery will be removed. This cannot be undone.</p>
+    <div class="rowbtns">
+      <button class="btn btn-danger" id="resetYes" type="button" data-i18n="resetYes">Yes, reset</button>
+      <button class="btn btn-ghost" id="resetNo" type="button" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ============ i18n (17 languages, Japanese default) ============ */
+var LANGS=[["ja","日本語"],["en","English"],["ko","한국어"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["ru","Русский"],["ar","العربية"],["hi","हिन्दी"],["id","Bahasa Indonesia"],["th","ไทย"],["vi","Tiếng Việt"],["tr","Türkçe"],["it","Italiano"]];
+var I18N={
+ja:{hostBadge:"運営・司会：赤まむし",hostName:"赤まむし",eventSub:"UZG連盟専用 あみだくじ抽選会",kvLines:"総本数",kvWins:"当たり本数",kvJoined:"参加者数",joinTitle:"抽選会に参加する",joinSub:"Last Warで使っているプレイヤー名を入力し、空いている縦線を1本選び、横線を1本追加してください。",step1:"STEP 1 · プレイヤー名を入力",nameHint:"Last Warで使用しているプレイヤー名をそのまま入力してください。次回参加時のために、この端末に保存されます。",namePh:"プレイヤー名（必須）",step2:"STEP 2 · 空いている縦線を1本選択",step3:"STEP 3 · 下のあみだをタップして横線を1本追加",rungHint:"縦線と縦線の間にある金色の点線スロットをタップしてください。横線は1人1本までです。",joinBtn:"この内容で参加する",clearPick:"選択をクリア",ladderTitle:"あみだくじ",ladderSub:"全員で同じあみだくじを共有します。参加と横線の追加はここに反映されます。",traceMine:"自分のルートを表示",traceAll:"当選ルートをすべて表示",playersTitle:"参加者と結果",playersNone:"まだ参加者はいません。最初の参加者になりましょう。",winnersTitle:"当選者一覧",copyWinners:"当選者一覧をコピー（連盟チャット用）",shareTitle:"連盟チャット用 告知文",shareSub:"現在の抽選会設定から自動生成されます。コピーして連盟チャットへ貼り付けてください。",urlLabel:"参加用URL（チャットで共有するリンクを貼り付け）",tabBoth:"日英併記",tabShort:"簡易版（500字以内）",chars:"文字",copyBtn:"告知文をコピー",adminTitle:"管理者設定（主催者用）",adminSub:"主催者（赤まむし）が抽選会ごとに設定します。",fTitle:"抽選会名称",fOpen:"参加受付開始日時（あなたの現地時刻）",fClose:"抽選結果確定日時（あなたの現地時刻）",fTotal:"あみだくじの総本数",fWinLabel:"当たりの文字",fWinCount:"当たり本数",fLoseLabel:"はずれの文字",fExtra:"複数種類の当たり（任意・1行に1種類：文字 : 本数）",fMsg:"参加者へのメッセージ",createBtn:"抽選会を作成／更新",finalizeBtn:"今すぐ結果を確定する",resetBtn:"参加者と横線をリセット",sbTitle:"共有プレイ（Supabase接続）",sbText:"Supabaseプロジェクト「uzg472-amida」（Organization: UZG472）に接続し、連盟全員で1つのあみだくじをリアルタイム共有します。接続できない場合は自動で端末内デモモードに切り替わります。下の欄は接続先を変更する場合のみ編集してください。anon keyはRLS（Row Level Security）で保護されます。service_role keyは絶対に貼らないでください。",sbBtn:"接続設定を保存",foot1:"UZG AMIDAは、サーバー472のUZG連盟員が運営する非公式のファンメイドツールです。",foot2:"Last War: Survivalの開発・運営会社とは関係がなく、公式サービスではありません。公式ロゴ等の著作物は使用していません。",resetQ:"すべてリセットしますか？",resetText:"現在の抽選会の参加者と横線がすべて削除されます。この操作は元に戻せません。",resetYes:"はい、リセットする",cancel:"キャンセル",statusBefore:"受付開始前",statusOpen:"参加受付中",statusClosed:"受付終了・確定待ち",statusFinal:"結果確定",errName:"プレイヤー名を入力してください。",errLine:"縦線を選択してください。",errRung:"横線を置く場所をタップしてください。",errDup:"この名前（またはこの端末）はすでにこの抽選会に参加しています。",errTaken:"その縦線はすでに選択されています。",errSlot:"その場所には横線を置けません（近くの横線と重なります）。",errNotOpen:"まだ参加受付が始まっていません。",errClosed:"参加受付は終了しました。",joinedOk:"参加が完了しました！",youJoined:"参加済み：{name} さん（{line}番の線）",copied:"コピーしました",createdOk:"抽選会を作成／更新しました",finalizedOk:"結果が確定しました！",winBanner:"🎉 おめでとうございます！「{prize}」が当たりました！",loseBanner:"結果：{prize} でした。ご参加ありがとうございました！",pendingNote:"結果は確定日時に自動で確定します。",colName:"プレイヤー名",colLine:"線",colResult:"結果",sbSaved:"Supabase接続設定を保存しました（URL: {url}）。テーブル作成とRLS設定が完了すると共有プレイが有効になります。",sbNone:"Supabaseに接続できません：端末内デモモードで動作中です（参加データはこの端末内にのみ保存されます）。",defaultTitle:"景品抽選会",defaultWin:"当たり",defaultLose:"はずれ",errAdmin:"総本数・当たり本数・日時を確認してください（当たり本数は総本数以下、日時は開始＜確定）。",lockSetTitle:"管理者パスコードの設定",lockSetSub:"この端末で初めて管理者モードを開きました。管理者用パスコードを設定してください。パスコード自体は保存されず、SHA-256ハッシュのみがこの端末に保存されます。",lockEnterTitle:"管理者モードはロック中です",lockEnterSub:"管理者設定を表示するには、この端末で設定したパスコードを入力してください。",lockNewLabel:"新しいパスコード",lockConfirmLabel:"パスコード（確認のため再入力）",lockPhLabel:"パスコード",lockNewPh:"4文字以上で入力",lockConfirmPh:"もう一度入力してください",lockPh:"パスコードを入力",lockSetBtn:"パスコードを設定してロック解除",lockUnlockBtn:"ロックを解除",lockErrShort:"パスコードは4文字以上で入力してください。",lockErrMatch:"パスコードが一致しません。もう一度確認してください。",lockErrWrong:"パスコードが違います。",lockSetOk:"パスコードを設定しました",lockForgot:"パスコードを忘れた場合：この端末のブラウザ設定から、このサイトのデータ（サイトデータ／Cookie）を削除すると、パスコードを再設定できます。"},
+en:{hostBadge:"HOST: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Amida ladder lottery for the UZG alliance",kvLines:"Total lines",kvWins:"Winning lines",kvJoined:"Entries",joinTitle:"Join the lottery",joinSub:"Enter the player name you use in Last War, pick one free vertical line, and add one horizontal rung.",step1:"STEP 1 · Enter your player name",nameHint:"Type the exact player name you use in Last War. It is saved on this device for next time.",namePh:"Player name (required)",step2:"STEP 2 · Choose one free vertical line",step3:"STEP 3 · Tap the ladder below to add one horizontal rung",rungHint:"Tap a gold dashed slot between two lines. One rung per player.",joinBtn:"Join with this line & rung",clearPick:"Clear selection",ladderTitle:"Amida ladder",ladderSub:"Everyone shares the same ladder. Entries and rungs appear here.",traceMine:"Trace my route",traceAll:"Trace all winning routes",playersTitle:"Entries & results",playersNone:"No entries yet. Be the first to join!",winnersTitle:"Winners",copyWinners:"Copy winners list (for alliance chat)",shareTitle:"Announcement for alliance chat",shareSub:"Generated automatically from the current lottery settings. Copy and paste it into the alliance chat.",urlLabel:"Participation URL (paste the link you share in chat)",tabBoth:"JA + EN",tabShort:"Short (≤500 chars)",chars:"characters",copyBtn:"Copy announcement",adminTitle:"Organizer settings",adminSub:"The host (Akamamushi) configures each lottery here.",fTitle:"Lottery title",fOpen:"Entry opens (your local time)",fClose:"Results finalize (your local time)",fTotal:"Total number of lines",fWinLabel:"Winning label",fWinCount:"Number of winning lines",fLoseLabel:"Losing label",fExtra:"Extra prize types (optional, one per line: Label : count)",fMsg:"Message to participants",createBtn:"Create / update lottery",finalizeBtn:"Finalize results now",resetBtn:"Reset all entries & rungs",sbTitle:"Shared play (Supabase)",sbText:"Connected to the free Supabase project “uzg472-amida” (organization UZG472): the whole alliance shares one ladder and entries sync in real time. If the connection is unavailable, the page automatically falls back to on-device demo mode. Only edit the fields below to use a different project. The anon key is protected by Row Level Security — never paste a service_role key here.",sbBtn:"Save connection settings",foot1:"UZG AMIDA is an unofficial fan-made tool run by alliance members for the UZG alliance on Server 472.",foot2:"It is not affiliated with, endorsed by, or operated by the developer or publisher of Last War: Survival. No official logos or copyrighted assets are used.",resetQ:"Reset everything?",resetText:"All entries and rungs for the current lottery will be removed. This cannot be undone.",resetYes:"Yes, reset",cancel:"Cancel",statusBefore:"Not open yet",statusOpen:"Entries open",statusClosed:"Closed — awaiting results",statusFinal:"Results final",errName:"Please enter your player name.",errLine:"Please choose a vertical line.",errRung:"Please tap a slot to place your rung.",errDup:"This name (or this device) has already joined this lottery.",errTaken:"That line is already taken.",errSlot:"A rung cannot be placed there (too close to another rung).",errNotOpen:"Entries have not opened yet.",errClosed:"Entries are closed.",joinedOk:"You have joined!",youJoined:"Joined: {name} (line {line})",copied:"Copied",createdOk:"Lottery created / updated",finalizedOk:"Results are final!",winBanner:"🎉 Congratulations! You won: {prize}!",loseBanner:"Your result: {prize}. Thanks for joining!",pendingNote:"Results finalize automatically at the scheduled time.",colName:"Player",colLine:"Line",colResult:"Result",sbSaved:"Supabase settings saved (URL: {url}). Shared play activates once the tables and RLS policies are in place.",sbNone:"Cannot reach Supabase: running in on-device demo mode (entries are stored only on this device).",defaultTitle:"Prize Lottery",defaultWin:"WIN",defaultLose:"MISS",errAdmin:"Check total lines, winning lines and dates (winners ≤ total, open < finalize).",lockSetTitle:"Set the admin passcode",lockSetSub:"This is the first time admin mode is opened on this device. Set an admin passcode. The passcode itself is never stored — only its SHA-256 hash is kept on this device.",lockEnterTitle:"Admin mode is locked",lockEnterSub:"Enter the passcode set on this device to show the organizer settings.",lockNewLabel:"New passcode",lockConfirmLabel:"Confirm passcode",lockPhLabel:"Passcode",lockNewPh:"At least 4 characters",lockConfirmPh:"Enter it once more",lockPh:"Enter your passcode",lockSetBtn:"Set passcode & unlock",lockUnlockBtn:"Unlock",lockErrShort:"Please use at least 4 characters.",lockErrMatch:"The passcodes do not match. Please check and try again.",lockErrWrong:"Incorrect passcode.",lockSetOk:"Passcode set",lockForgot:"Forgot your passcode? Clear this site's data (site data / cookies) in this device's browser settings, and you can set a new passcode."},
+ko:{hostBadge:"진행: 아카마무시",hostName:"아카마무시",eventSub:"UZG 연맹 전용 사다리 추첨회",kvLines:"전체 줄 수",kvWins:"당첨 줄 수",kvJoined:"참가자 수",joinTitle:"추첨 참가하기",joinSub:"Last War에서 사용하는 플레이어 이름을 입력하고, 빈 세로줄 하나를 선택한 뒤 가로줄 하나를 추가하세요.",step1:"STEP 1 · 플레이어 이름 입력",nameHint:"Last War에서 사용하는 플레이어 이름을 그대로 입력하세요. 다음 참가를 위해 이 기기에 저장됩니다.",namePh:"플레이어 이름 (필수)",step2:"STEP 2 · 빈 세로줄 하나 선택",step3:"STEP 3 · 아래 사다리를 눌러 가로줄 하나 추가",rungHint:"두 줄 사이의 금색 점선 슬롯을 누르세요. 가로줄은 1인당 1개입니다.",joinBtn:"이 내용으로 참가",clearPick:"선택 지우기",ladderTitle:"사다리",ladderSub:"모두가 같은 사다리를 공유합니다. 참가와 가로줄이 여기에 표시됩니다.",traceMine:"내 경로 보기",traceAll:"당첨 경로 모두 보기",playersTitle:"참가자 및 결과",playersNone:"아직 참가자가 없습니다. 첫 번째로 참가해 보세요!",winnersTitle:"당첨자 목록",copyWinners:"당첨자 목록 복사 (연맹 채팅용)",shareTitle:"연맹 채팅용 공지문",shareSub:"현재 추첨 설정으로 자동 생성됩니다. 복사해서 연맹 채팅에 붙여넣으세요.",urlLabel:"참가 URL (채팅에 공유할 링크 붙여넣기)",tabBoth:"일본어+영어",tabShort:"간단版 (500자 이내)",chars:"자",copyBtn:"공지문 복사",adminTitle:"관리자 설정 (주최자용)",adminSub:"주최자(아카마무시)가 추첨회마다 설정합니다.",fTitle:"추첨회 이름",fOpen:"참가 접수 시작 일시 (현지 시간)",fClose:"결과 확정 일시 (현지 시간)",fTotal:"사다리 전체 줄 수",fWinLabel:"당첨 문자",fWinCount:"당첨 줄 수",fLoseLabel:"낙첨 문자",fExtra:"복수 당첨 종류 (선택, 한 줄에 하나: 문자 : 개수)",fMsg:"참가자에게 보내는 메시지",createBtn:"추첨회 만들기 / 업데이트",finalizeBtn:"지금 결과 확정",resetBtn:"참가자와 가로줄 초기화",sbTitle:"공유 플레이 (Supabase)",foot1:"UZG AMIDA는 서버 472 UZG 연맹원이 운영하는 비공식 팬 제작 도구입니다.",foot2:"Last War: Survival의 개발·운영 회사와 무관하며 공식 서비스가 아닙니다. 공식 로고 등 저작물은 사용하지 않습니다.",resetQ:"전부 초기화할까요?",resetText:"현재 추첨회의 참가자와 가로줄이 모두 삭제됩니다. 되돌릴 수 없습니다.",resetYes:"네, 초기화",cancel:"취소",statusBefore:"접수 시작 전",statusOpen:"참가 접수 중",statusClosed:"접수 종료 · 확정 대기",statusFinal:"결과 확정",errName:"플레이어 이름을 입력하세요.",errLine:"세로줄을 선택하세요.",errRung:"가로줄을 놓을 위치를 누르세요.",errDup:"이 이름(또는 이 기기)은 이미 이 추첨회에 참가했습니다.",errTaken:"그 줄은 이미 선택되었습니다.",errSlot:"그 위치에는 가로줄을 놓을 수 없습니다 (근처 가로줄과 겹칩니다).",errNotOpen:"아직 접수가 시작되지 않았습니다.",errClosed:"접수가 종료되었습니다.",joinedOk:"참가가 완료되었습니다!",youJoined:"참가 완료: {name} 님 ({line}번 줄)",copied:"복사했습니다",createdOk:"추첨회를 만들거나 업데이트했습니다",finalizedOk:"결과가 확정되었습니다!",winBanner:"🎉 축하합니다! 「{prize}」에 당첨되었습니다!",loseBanner:"결과: {prize} 였습니다. 참가해 주셔서 감사합니다!",pendingNote:"결과는 확정 일시에 자동으로 확정됩니다.",colName:"플레이어",colLine:"줄",colResult:"결과",sbNone:"미연결: 단일 기기 데모 모드로 동작 중입니다.",defaultTitle:"경품 추첨회",defaultWin:"당첨",defaultLose:"낙첨",errAdmin:"전체 줄 수, 당첨 줄 수, 일시를 확인하세요 (당첨 ≤ 전체, 시작 < 확정)."},
+"zh-CN":{hostBadge:"主持：赤马穆西（赤まむし）",hostName:"赤まむし",eventSub:"UZG联盟专用梯子抽奖",kvLines:"总线数",kvWins:"中奖线数",kvJoined:"参加人数",joinTitle:"参加抽奖",joinSub:"输入你在 Last War 中使用的玩家名，选择一条空的竖线，再添加一条横线。",step1:"STEP 1 · 输入玩家名",nameHint:"请原样输入你在 Last War 中使用的玩家名。将保存在本设备上，方便下次参加。",namePh:"玩家名（必填）",step2:"STEP 2 · 选择一条空竖线",step3:"STEP 3 · 点击下方梯子添加一条横线",rungHint:"点击两条线之间的金色虚线槽位。每人只能添加一条横线。",joinBtn:"以此内容参加",clearPick:"清除选择",ladderTitle:"梯子图",ladderSub:"所有人共享同一张梯子图。参加与横线都会显示在这里。",traceMine:"显示我的路线",traceAll:"显示全部中奖路线",playersTitle:"参加者与结果",playersNone:"暂无参加者。来做第一个参加者吧！",winnersTitle:"中奖名单",copyWinners:"复制中奖名单（联盟聊天用）",shareTitle:"联盟聊天公告文",shareSub:"根据当前抽奖设置自动生成。复制后粘贴到联盟聊天即可。",urlLabel:"参加链接（粘贴你在聊天中分享的链接）",tabBoth:"日英双语",tabShort:"简版（500字以内）",chars:"字",copyBtn:"复制公告文",adminTitle:"管理员设置（主办方）",adminSub:"由主办人（赤まむし）为每场抽奖进行设置。",fTitle:"抽奖名称",fOpen:"报名开始时间（你的当地时间）",fClose:"结果确定时间（你的当地时间）",fTotal:"梯子总线数",fWinLabel:"中奖文字",fWinCount:"中奖线数",fLoseLabel:"未中奖文字",fExtra:"多种奖项（可选，每行一种：文字 : 数量）",fMsg:"给参加者的话",createBtn:"创建 / 更新抽奖",finalizeBtn:"立即确定结果",resetBtn:"重置参加者与横线",sbTitle:"共享游玩（Supabase）",foot1:"UZG AMIDA 是由 472 服务器 UZG 联盟成员运营的非官方粉丝工具。",foot2:"与 Last War: Survival 的开发、运营公司无关，并非官方服务。未使用官方标志等版权素材。",resetQ:"要全部重置吗？",resetText:"当前抽奖的参加者与横线将被全部删除，此操作无法撤销。",resetYes:"是，重置",cancel:"取消",statusBefore:"尚未开始报名",statusOpen:"报名中",statusClosed:"报名结束 · 等待确定",statusFinal:"结果已确定",errName:"请输入玩家名。",errLine:"请选择一条竖线。",errRung:"请点击要放置横线的位置。",errDup:"该名字（或本设备）已参加本场抽奖。",errTaken:"该线已被选择。",errSlot:"该位置不能放横线（与附近横线冲突）。",errNotOpen:"报名尚未开始。",errClosed:"报名已结束。",joinedOk:"参加成功！",youJoined:"已参加：{name}（第 {line} 条线）",copied:"已复制",createdOk:"抽奖已创建 / 更新",finalizedOk:"结果已确定！",winBanner:"🎉 恭喜！你中了「{prize}」！",loseBanner:"结果：{prize}。感谢参加！",pendingNote:"结果将在确定时间自动确定。",colName:"玩家",colLine:"线",colResult:"结果",sbNone:"未连接：以单设备演示模式运行。",defaultTitle:"奖品抽奖会",defaultWin:"中奖",defaultLose:"未中奖",errAdmin:"请检查总线数、中奖线数与时间（中奖 ≤ 总数，开始 < 确定）。"},
+"zh-TW":{hostBadge:"主持：赤まむし",hostName:"赤まむし",eventSub:"UZG聯盟專用梯子抽獎",kvLines:"總線數",kvWins:"中獎線數",kvJoined:"參加人數",joinTitle:"參加抽獎",joinSub:"輸入你在 Last War 中使用的玩家名稱，選擇一條空的直線，再新增一條橫線。",step1:"STEP 1 · 輸入玩家名稱",nameHint:"請原樣輸入你在 Last War 中使用的玩家名稱。將保存在本裝置，方便下次參加。",namePh:"玩家名稱（必填）",step2:"STEP 2 · 選擇一條空直線",step3:"STEP 3 · 點下方梯子新增一條橫線",rungHint:"點兩條線之間的金色虛線格。每人只能新增一條橫線。",joinBtn:"以此內容參加",clearPick:"清除選擇",ladderTitle:"梯子圖",ladderSub:"所有人共享同一張梯子圖。參加與橫線都會顯示在這裡。",traceMine:"顯示我的路線",traceAll:"顯示全部中獎路線",playersTitle:"參加者與結果",playersNone:"尚無參加者。來當第一位參加者吧！",winnersTitle:"中獎名單",copyWinners:"複製中獎名單（聯盟聊天用）",shareTitle:"聯盟聊天公告文",shareSub:"依目前抽獎設定自動產生。複製後貼到聯盟聊天即可。",urlLabel:"參加連結（貼上你在聊天中分享的連結）",tabBoth:"日英雙語",tabShort:"簡版（500字以內）",chars:"字",copyBtn:"複製公告文",adminTitle:"管理員設定（主辦方）",adminSub:"由主辦人（赤まむし）為每場抽獎設定。",fTitle:"抽獎名稱",fOpen:"報名開始時間（你的當地時間）",fClose:"結果確定時間（你的當地時間）",fTotal:"梯子總線數",fWinLabel:"中獎文字",fWinCount:"中獎線數",fLoseLabel:"未中獎文字",fExtra:"多種獎項（可選，每行一種：文字 : 數量）",fMsg:"給參加者的話",createBtn:"建立 / 更新抽獎",finalizeBtn:"立即確定結果",resetBtn:"重置參加者與橫線",sbTitle:"共享遊玩（Supabase）",foot1:"UZG AMIDA 是由 472 伺服器 UZG 聯盟成員營運的非官方粉絲工具。",foot2:"與 Last War: Survival 的開發、營運公司無關，並非官方服務。未使用官方標誌等版權素材。",resetQ:"要全部重置嗎？",resetText:"目前抽獎的參加者與橫線將被全部刪除，此操作無法復原。",resetYes:"是，重置",cancel:"取消",statusBefore:"尚未開始報名",statusOpen:"報名中",statusClosed:"報名結束 · 等待確定",statusFinal:"結果已確定",errName:"請輸入玩家名稱。",errLine:"請選擇一條直線。",errRung:"請點要放置橫線的位置。",errDup:"該名稱（或本裝置）已參加本場抽獎。",errTaken:"該線已被選擇。",errSlot:"該位置不能放橫線（與附近橫線衝突）。",errNotOpen:"報名尚未開始。",errClosed:"報名已結束。",joinedOk:"參加成功！",youJoined:"已參加：{name}（第 {line} 條線）",copied:"已複製",createdOk:"抽獎已建立 / 更新",finalizedOk:"結果已確定！",winBanner:"🎉 恭喜！你中了「{prize}」！",loseBanner:"結果：{prize}。感謝參加！",pendingNote:"結果將在確定時間自動確定。",colName:"玩家",colLine:"線",colResult:"結果",sbNone:"未連接：以單裝置示範模式運行。",defaultTitle:"獎品抽獎會",defaultWin:"中獎",defaultLose:"未中獎",errAdmin:"請檢查總線數、中獎線數與時間（中獎 ≤ 總數，開始 < 確定）。"},
+es:{hostBadge:"ANFITRIÓN: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Sorteo de escalera Amida de la alianza UZG",kvLines:"Líneas totales",kvWins:"Líneas ganadoras",kvJoined:"Participantes",joinTitle:"Participar en el sorteo",joinSub:"Escribe el nombre de jugador que usas en Last War, elige una línea vertical libre y añade un travesaño horizontal.",step1:"PASO 1 · Tu nombre de jugador",namePh:"Nombre de jugador (obligatorio)",step2:"PASO 2 · Elige una línea vertical libre",step3:"PASO 3 · Toca la escalera para añadir un travesaño",rungHint:"Toca una ranura dorada entre dos líneas. Un travesaño por jugador.",joinBtn:"Participar",clearPick:"Borrar selección",ladderTitle:"Escalera Amida",playersTitle:"Participantes y resultados",playersNone:"Aún no hay participantes. ¡Sé el primero!",winnersTitle:"Ganadores",copyWinners:"Copiar lista de ganadores",shareTitle:"Anuncio para el chat de la alianza",urlLabel:"URL de participación",tabBoth:"JA + EN",tabShort:"Corto (≤500)",chars:"caracteres",copyBtn:"Copiar anuncio",adminTitle:"Ajustes del organizador",fTitle:"Título del sorteo",fOpen:"Apertura de inscripciones (tu hora local)",fClose:"Cierre de resultados (tu hora local)",fTotal:"Número total de líneas",fWinLabel:"Texto ganador",fWinCount:"Número de líneas ganadoras",fLoseLabel:"Texto perdedor",fExtra:"Premios extra (uno por línea: Texto : cantidad)",fMsg:"Mensaje a los participantes",createBtn:"Crear / actualizar sorteo",finalizeBtn:"Finalizar resultados ahora",resetBtn:"Reiniciar participantes",sbTitle:"Juego compartido (Supabase)",foot1:"UZG AMIDA es una herramienta no oficial creada por fans, gestionada por miembros de la alianza UZG del servidor 472.",foot2:"No está afiliada al desarrollador ni al editor de Last War: Survival. No se usan logotipos oficiales.",resetQ:"¿Reiniciar todo?",resetYes:"Sí, reiniciar",cancel:"Cancelar",statusBefore:"Aún no abre",statusOpen:"Inscripciones abiertas",statusClosed:"Cerrado — esperando resultados",statusFinal:"Resultados finales",errName:"Escribe tu nombre de jugador.",errLine:"Elige una línea vertical.",errRung:"Toca una ranura para colocar tu travesaño.",errDup:"Este nombre (o dispositivo) ya participa.",joinedOk:"¡Ya participas!",copied:"Copiado",winBanner:"🎉 ¡Felicidades! Ganaste: {prize}",loseBanner:"Tu resultado: {prize}. ¡Gracias por participar!",colName:"Jugador",colLine:"Línea",colResult:"Resultado",defaultTitle:"Sorteo de premios",defaultWin:"PREMIO",defaultLose:"SIN PREMIO"},
+fr:{hostBadge:"HÔTE : AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Loterie échelle Amida de l'alliance UZG",kvLines:"Lignes au total",kvWins:"Lignes gagnantes",kvJoined:"Participants",joinTitle:"Participer à la loterie",joinSub:"Saisis le pseudo que tu utilises dans Last War, choisis une ligne verticale libre et ajoute un barreau horizontal.",step1:"ÉTAPE 1 · Ton pseudo de joueur",namePh:"Pseudo (obligatoire)",step2:"ÉTAPE 2 · Choisis une ligne verticale libre",step3:"ÉTAPE 3 · Touche l'échelle pour ajouter un barreau",rungHint:"Touche un emplacement doré entre deux lignes. Un barreau par joueur.",joinBtn:"Participer",clearPick:"Effacer la sélection",ladderTitle:"Échelle Amida",playersTitle:"Participants et résultats",playersNone:"Aucun participant pour le moment. Sois le premier !",winnersTitle:"Gagnants",copyWinners:"Copier la liste des gagnants",shareTitle:"Annonce pour le chat d'alliance",urlLabel:"URL de participation",tabBoth:"JA + EN",tabShort:"Court (≤500)",chars:"caractères",copyBtn:"Copier l'annonce",adminTitle:"Réglages de l'organisateur",fTitle:"Titre de la loterie",fOpen:"Ouverture des inscriptions (ton heure locale)",fClose:"Résultats définitifs (ton heure locale)",fTotal:"Nombre total de lignes",fWinLabel:"Texte gagnant",fWinCount:"Nombre de lignes gagnantes",fLoseLabel:"Texte perdant",fExtra:"Lots supplémentaires (un par ligne : Texte : nombre)",fMsg:"Message aux participants",createBtn:"Créer / mettre à jour",finalizeBtn:"Finaliser maintenant",resetBtn:"Réinitialiser les participants",sbTitle:"Jeu partagé (Supabase)",foot1:"UZG AMIDA est un outil non officiel créé par des fans, géré par les membres de l'alliance UZG du serveur 472.",foot2:"Sans affiliation avec le développeur ou l'éditeur de Last War: Survival. Aucun logo officiel n'est utilisé.",resetQ:"Tout réinitialiser ?",resetYes:"Oui, réinitialiser",cancel:"Annuler",statusBefore:"Pas encore ouvert",statusOpen:"Inscriptions ouvertes",statusClosed:"Fermé — en attente des résultats",statusFinal:"Résultats définitifs",errName:"Saisis ton pseudo.",errLine:"Choisis une ligne verticale.",errRung:"Touche un emplacement pour ton barreau.",errDup:"Ce pseudo (ou cet appareil) participe déjà.",joinedOk:"Participation enregistrée !",copied:"Copié",winBanner:"🎉 Félicitations ! Tu as gagné : {prize}",loseBanner:"Ton résultat : {prize}. Merci de ta participation !",colName:"Joueur",colLine:"Ligne",colResult:"Résultat",defaultTitle:"Loterie de lots",defaultWin:"GAGNÉ",defaultLose:"PERDU"},
+de:{hostBadge:"MODERATION: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Amida-Leiter-Lotterie der UZG-Allianz",kvLines:"Linien gesamt",kvWins:"Gewinnlinien",kvJoined:"Teilnehmer",joinTitle:"An der Lotterie teilnehmen",joinSub:"Gib den Spielernamen ein, den du in Last War nutzt, wähle eine freie senkrechte Linie und füge eine Quersprosse hinzu.",step1:"SCHRITT 1 · Dein Spielername",namePh:"Spielername (erforderlich)",step2:"SCHRITT 2 · Eine freie senkrechte Linie wählen",step3:"SCHRITT 3 · Leiter antippen und eine Sprosse setzen",rungHint:"Tippe auf einen goldenen Platz zwischen zwei Linien. Eine Sprosse pro Spieler.",joinBtn:"Teilnehmen",clearPick:"Auswahl löschen",ladderTitle:"Amida-Leiter",playersTitle:"Teilnehmer & Ergebnisse",playersNone:"Noch keine Teilnehmer. Sei der Erste!",winnersTitle:"Gewinner",copyWinners:"Gewinnerliste kopieren",shareTitle:"Ankündigung für den Allianz-Chat",urlLabel:"Teilnahme-URL",tabBoth:"JA + EN",tabShort:"Kurz (≤500)",chars:"Zeichen",copyBtn:"Ankündigung kopieren",adminTitle:"Organisator-Einstellungen",fTitle:"Titel der Lotterie",fOpen:"Anmeldung ab (deine Ortszeit)",fClose:"Ergebnis steht fest (deine Ortszeit)",fTotal:"Gesamtzahl der Linien",fWinLabel:"Gewinn-Text",fWinCount:"Anzahl Gewinnlinien",fLoseLabel:"Verlierer-Text",fExtra:"Zusätzliche Preise (einer pro Zeile: Text : Anzahl)",fMsg:"Nachricht an die Teilnehmer",createBtn:"Lotterie erstellen / aktualisieren",finalizeBtn:"Ergebnis jetzt festlegen",resetBtn:"Teilnehmer zurücksetzen",sbTitle:"Gemeinsames Spiel (Supabase)",foot1:"UZG AMIDA ist ein inoffizielles Fan-Tool, betrieben von Mitgliedern der UZG-Allianz auf Server 472.",foot2:"Keine Verbindung zum Entwickler oder Publisher von Last War: Survival. Es werden keine offiziellen Logos verwendet.",resetQ:"Alles zurücksetzen?",resetYes:"Ja, zurücksetzen",cancel:"Abbrechen",statusBefore:"Noch nicht geöffnet",statusOpen:"Anmeldung offen",statusClosed:"Geschlossen — Ergebnis ausstehend",statusFinal:"Ergebnis endgültig",errName:"Bitte Spielernamen eingeben.",errLine:"Bitte eine Linie wählen.",errRung:"Bitte einen Platz für die Sprosse antippen.",errDup:"Dieser Name (oder dieses Gerät) nimmt bereits teil.",joinedOk:"Du nimmst teil!",copied:"Kopiert",winBanner:"🎉 Glückwunsch! Du hast gewonnen: {prize}",loseBanner:"Dein Ergebnis: {prize}. Danke fürs Mitmachen!",colName:"Spieler",colLine:"Linie",colResult:"Ergebnis",defaultTitle:"Preis-Lotterie",defaultWin:"GEWINN",defaultLose:"NIETE"},
+pt:{hostBadge:"ANFITRIÃO: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Loteria de escada Amida da aliança UZG",kvLines:"Total de linhas",kvWins:"Linhas premiadas",kvJoined:"Participantes",joinTitle:"Participar da loteria",joinSub:"Digite o nome de jogador que você usa no Last War, escolha uma linha vertical livre e adicione um degrau horizontal.",step1:"PASSO 1 · Seu nome de jogador",namePh:"Nome de jogador (obrigatório)",step2:"PASSO 2 · Escolha uma linha vertical livre",step3:"PASSO 3 · Toque na escada para adicionar um degrau",rungHint:"Toque em um espaço dourado entre duas linhas. Um degrau por jogador.",joinBtn:"Participar",clearPick:"Limpar seleção",ladderTitle:"Escada Amida",playersTitle:"Participantes e resultados",playersNone:"Nenhum participante ainda. Seja o primeiro!",winnersTitle:"Vencedores",copyWinners:"Copiar lista de vencedores",shareTitle:"Anúncio para o chat da aliança",urlLabel:"URL de participação",tabBoth:"JA + EN",tabShort:"Curto (≤500)",chars:"caracteres",copyBtn:"Copiar anúncio",adminTitle:"Configurações do organizador",fTitle:"Título da loteria",fOpen:"Inscrições abrem (seu horário local)",fClose:"Resultados finais (seu horário local)",fTotal:"Número total de linhas",fWinLabel:"Texto de prêmio",fWinCount:"Número de linhas premiadas",fLoseLabel:"Texto sem prêmio",fExtra:"Prêmios extras (um por linha: Texto : quantidade)",fMsg:"Mensagem aos participantes",createBtn:"Criar / atualizar loteria",finalizeBtn:"Finalizar resultados agora",resetBtn:"Redefinir participantes",sbTitle:"Jogo compartilhado (Supabase)",foot1:"UZG AMIDA é uma ferramenta não oficial feita por fãs, mantida por membros da aliança UZG do servidor 472.",foot2:"Sem afiliação com o desenvolvedor ou a editora de Last War: Survival. Nenhum logotipo oficial é usado.",resetQ:"Redefinir tudo?",resetYes:"Sim, redefinir",cancel:"Cancelar",statusBefore:"Ainda não abriu",statusOpen:"Inscrições abertas",statusClosed:"Fechado — aguardando resultados",statusFinal:"Resultados finais",errName:"Digite seu nome de jogador.",errLine:"Escolha uma linha vertical.",errRung:"Toque em um espaço para o degrau.",errDup:"Este nome (ou dispositivo) já participa.",joinedOk:"Você entrou!",copied:"Copiado",winBanner:"🎉 Parabéns! Você ganhou: {prize}",loseBanner:"Seu resultado: {prize}. Obrigado por participar!",colName:"Jogador",colLine:"Linha",colResult:"Resultado",defaultTitle:"Loteria de prêmios",defaultWin:"PRÊMIO",defaultLose:"SEM PRÊMIO"},
+ru:{hostBadge:"ВЕДУЩИЙ: АКАМАМУСИ",hostName:"Акамамуси",eventSub:"Лестничная лотерея Amida альянса UZG",kvLines:"Всего линий",kvWins:"Выигрышных линий",kvJoined:"Участники",joinTitle:"Участвовать в лотерее",joinSub:"Введите имя игрока, которое вы используете в Last War, выберите свободную вертикальную линию и добавьте одну горизонтальную перекладину.",step1:"ШАГ 1 · Ваше имя игрока",namePh:"Имя игрока (обязательно)",step2:"ШАГ 2 · Выберите свободную вертикальную линию",step3:"ШАГ 3 · Нажмите на лестницу, чтобы добавить перекладину",rungHint:"Нажмите на золотой слот между двумя линиями. Одна перекладина на игрока.",joinBtn:"Участвовать",clearPick:"Сбросить выбор",ladderTitle:"Лестница Amida",playersTitle:"Участники и результаты",playersNone:"Пока нет участников. Станьте первым!",winnersTitle:"Победители",copyWinners:"Скопировать список победителей",shareTitle:"Объявление для чата альянса",urlLabel:"Ссылка для участия",tabBoth:"JA + EN",tabShort:"Кратко (≤500)",chars:"символов",copyBtn:"Скопировать объявление",adminTitle:"Настройки организатора",fTitle:"Название лотереи",fOpen:"Начало приёма (ваше местное время)",fClose:"Финал результатов (ваше местное время)",fTotal:"Общее число линий",fWinLabel:"Текст выигрыша",fWinCount:"Число выигрышных линий",fLoseLabel:"Текст проигрыша",fExtra:"Доп. призы (по одному в строке: Текст : число)",fMsg:"Сообщение участникам",createBtn:"Создать / обновить лотерею",finalizeBtn:"Подвести итоги сейчас",resetBtn:"Сбросить участников",sbTitle:"Общая игра (Supabase)",foot1:"UZG AMIDA — неофициальный фанатский инструмент, который ведут участники альянса UZG на сервере 472.",foot2:"Не связан с разработчиком или издателем Last War: Survival. Официальные логотипы не используются.",resetQ:"Сбросить всё?",resetYes:"Да, сбросить",cancel:"Отмена",statusBefore:"Ещё не открыто",statusOpen:"Приём открыт",statusClosed:"Закрыто — ожидание итогов",statusFinal:"Итоги подведены",errName:"Введите имя игрока.",errLine:"Выберите вертикальную линию.",errRung:"Нажмите слот для перекладины.",errDup:"Это имя (или устройство) уже участвует.",joinedOk:"Вы участвуете!",copied:"Скопировано",winBanner:"🎉 Поздравляем! Ваш приз: {prize}",loseBanner:"Ваш результат: {prize}. Спасибо за участие!",colName:"Игрок",colLine:"Линия",colResult:"Результат",defaultTitle:"Лотерея призов",defaultWin:"ВЫИГРЫШ",defaultLose:"МИМО"},
+ar:{hostBadge:"المضيف: أكاماموشي",hostName:"أكاماموشي",eventSub:"يانصيب سلم أميدا لتحالف UZG",kvLines:"مجموع الخطوط",kvWins:"الخطوط الفائزة",kvJoined:"المشاركون",joinTitle:"المشاركة في اليانصيب",joinSub:"أدخل اسم اللاعب الذي تستخدمه في Last War، واختر خطًا عموديًا فارغًا، وأضف درجة أفقية واحدة.",step1:"الخطوة 1 · اسم اللاعب",namePh:"اسم اللاعب (مطلوب)",step2:"الخطوة 2 · اختر خطًا عموديًا فارغًا",step3:"الخطوة 3 · اضغط على السلم لإضافة درجة",rungHint:"اضغط على خانة ذهبية بين خطين. درجة واحدة لكل لاعب.",joinBtn:"مشاركة",clearPick:"مسح الاختيار",ladderTitle:"سلم أميدا",playersTitle:"المشاركون والنتائج",playersNone:"لا مشاركين بعد. كن الأول!",winnersTitle:"الفائزون",copyWinners:"نسخ قائمة الفائزين",shareTitle:"إعلان دردشة التحالف",urlLabel:"رابط المشاركة",tabBoth:"JA + EN",tabShort:"مختصر (≤500)",chars:"حرفًا",copyBtn:"نسخ الإعلان",adminTitle:"إعدادات المنظم",fTitle:"عنوان اليانصيب",fOpen:"بدء التسجيل (بتوقيتك المحلي)",fClose:"إعلان النتائج (بتوقيتك المحلي)",fTotal:"العدد الكلي للخطوط",fWinLabel:"نص الفوز",fWinCount:"عدد الخطوط الفائزة",fLoseLabel:"نص الخسارة",fExtra:"جوائز إضافية (واحدة في كل سطر: النص : العدد)",fMsg:"رسالة للمشاركين",createBtn:"إنشاء / تحديث اليانصيب",finalizeBtn:"إعلان النتائج الآن",resetBtn:"إعادة تعيين المشاركين",sbTitle:"اللعب المشترك (Supabase)",foot1:"UZG AMIDA أداة غير رسمية من صنع المعجبين يديرها أعضاء تحالف UZG على الخادم 472.",foot2:"لا علاقة لها بمطور أو ناشر Last War: Survival. لا تُستخدم شعارات رسمية.",resetQ:"إعادة تعيين الكل؟",resetYes:"نعم، إعادة تعيين",cancel:"إلغاء",statusBefore:"لم يفتح بعد",statusOpen:"التسجيل مفتوح",statusClosed:"مغلق — بانتظار النتائج",statusFinal:"النتائج نهائية",errName:"أدخل اسم اللاعب.",errLine:"اختر خطًا عموديًا.",errRung:"اضغط خانة لوضع الدرجة.",errDup:"هذا الاسم (أو الجهاز) مشارك بالفعل.",joinedOk:"تمت مشاركتك!",copied:"تم النسخ",winBanner:"🎉 مبروك! فزت بـ: {prize}",loseBanner:"نتيجتك: {prize}. شكرًا لمشاركتك!",colName:"اللاعب",colLine:"الخط",colResult:"النتيجة",defaultTitle:"يانصيب الجوائز",defaultWin:"فوز",defaultLose:"خسارة"},
+hi:{hostBadge:"मेज़बान: अकामामुशी",hostName:"अकामामुशी",eventSub:"UZG गठबंधन की अमीदा सीढ़ी लॉटरी",kvLines:"कुल लाइनें",kvWins:"विजेता लाइनें",kvJoined:"प्रतिभागी",joinTitle:"लॉटरी में भाग लें",joinSub:"Last War में उपयोग होने वाला अपना खिलाड़ी नाम लिखें, एक खाली ऊर्ध्वाधर लाइन चुनें और एक क्षैतिज पायदान जोड़ें।",step1:"चरण 1 · आपका खिलाड़ी नाम",namePh:"खिलाड़ी नाम (आवश्यक)",step2:"चरण 2 · एक खाली ऊर्ध्वाधर लाइन चुनें",step3:"चरण 3 · सीढ़ी पर टैप करके एक पायदान जोड़ें",rungHint:"दो लाइनों के बीच सुनहरे स्लॉट पर टैप करें। प्रति खिलाड़ी एक पायदान।",joinBtn:"भाग लें",clearPick:"चयन साफ़ करें",ladderTitle:"अमीदा सीढ़ी",playersTitle:"प्रतिभागी और परिणाम",playersNone:"अभी कोई प्रतिभागी नहीं। पहले बनें!",winnersTitle:"विजेता",copyWinners:"विजेता सूची कॉपी करें",shareTitle:"गठबंधन चैट घोषणा",urlLabel:"भागीदारी URL",tabBoth:"JA + EN",tabShort:"संक्षिप्त (≤500)",chars:"अक्षर",copyBtn:"घोषणा कॉपी करें",adminTitle:"आयोजक सेटिंग्स",fTitle:"लॉटरी का शीर्षक",fOpen:"प्रविष्टि शुरू (आपका स्थानीय समय)",fClose:"परिणाम अंतिम (आपका स्थानीय समय)",fTotal:"कुल लाइनें",fWinLabel:"जीत का टेक्स्ट",fWinCount:"विजेता लाइनों की संख्या",fLoseLabel:"हार का टेक्स्ट",fExtra:"अतिरिक्त पुरस्कार (प्रति पंक्ति एक: टेक्स्ट : संख्या)",fMsg:"प्रतिभागियों के लिए संदेश",createBtn:"लॉटरी बनाएं / अपडेट करें",finalizeBtn:"अभी परिणाम तय करें",resetBtn:"प्रतिभागी रीसेट करें",sbTitle:"साझा खेल (Supabase)",foot1:"UZG AMIDA सर्वर 472 के UZG गठबंधन सदस्यों द्वारा चलाया गया एक अनौपचारिक फैन-निर्मित टूल है।",foot2:"यह Last War: Survival के डेवलपर या प्रकाशक से संबद्ध नहीं है। कोई आधिकारिक लोगो उपयोग नहीं किया गया।",resetQ:"सब कुछ रीसेट करें?",resetYes:"हाँ, रीसेट करें",cancel:"रद्द करें",statusBefore:"अभी खुला नहीं",statusOpen:"प्रविष्टियाँ खुली हैं",statusClosed:"बंद — परिणाम प्रतीक्षित",statusFinal:"परिणाम अंतिम",errName:"अपना खिलाड़ी नाम लिखें।",errLine:"एक ऊर्ध्वाधर लाइन चुनें।",errRung:"पायदान के लिए स्लॉट पर टैप करें।",errDup:"यह नाम (या डिवाइस) पहले से भाग ले चुका है।",joinedOk:"आप शामिल हो गए!",copied:"कॉपी हो गया",winBanner:"🎉 बधाई हो! आपने जीता: {prize}",loseBanner:"आपका परिणाम: {prize}। भाग लेने के लिए धन्यवाद!",colName:"खिलाड़ी",colLine:"लाइन",colResult:"परिणाम",defaultTitle:"पुरस्कार लॉटरी",defaultWin:"जीत",defaultLose:"हार"},
+id:{hostBadge:"PEMBAWA ACARA: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Undian tangga Amida aliansi UZG",kvLines:"Total garis",kvWins:"Garis pemenang",kvJoined:"Peserta",joinTitle:"Ikut undian",joinSub:"Masukkan nama pemain yang kamu pakai di Last War, pilih satu garis vertikal kosong, dan tambahkan satu garis horizontal.",step1:"LANGKAH 1 · Nama pemainmu",namePh:"Nama pemain (wajib)",step2:"LANGKAH 2 · Pilih satu garis vertikal kosong",step3:"LANGKAH 3 · Ketuk tangga untuk menambah satu garis horizontal",rungHint:"Ketuk slot emas di antara dua garis. Satu garis per pemain.",joinBtn:"Ikut serta",clearPick:"Hapus pilihan",ladderTitle:"Tangga Amida",playersTitle:"Peserta & hasil",playersNone:"Belum ada peserta. Jadilah yang pertama!",winnersTitle:"Pemenang",copyWinners:"Salin daftar pemenang",shareTitle:"Pengumuman chat aliansi",urlLabel:"URL partisipasi",tabBoth:"JA + EN",tabShort:"Singkat (≤500)",chars:"karakter",copyBtn:"Salin pengumuman",adminTitle:"Pengaturan penyelenggara",fTitle:"Judul undian",fOpen:"Pendaftaran dibuka (waktu lokalmu)",fClose:"Hasil final (waktu lokalmu)",fTotal:"Total jumlah garis",fWinLabel:"Teks menang",fWinCount:"Jumlah garis pemenang",fLoseLabel:"Teks kalah",fExtra:"Hadiah tambahan (satu per baris: Teks : jumlah)",fMsg:"Pesan untuk peserta",createBtn:"Buat / perbarui undian",finalizeBtn:"Finalkan hasil sekarang",resetBtn:"Atur ulang peserta",sbTitle:"Main bersama (Supabase)",foot1:"UZG AMIDA adalah alat tidak resmi buatan penggemar yang dikelola anggota aliansi UZG di Server 472.",foot2:"Tidak berafiliasi dengan pengembang atau penerbit Last War: Survival. Tidak ada logo resmi yang digunakan.",resetQ:"Atur ulang semuanya?",resetYes:"Ya, atur ulang",cancel:"Batal",statusBefore:"Belum dibuka",statusOpen:"Pendaftaran dibuka",statusClosed:"Ditutup — menunggu hasil",statusFinal:"Hasil final",errName:"Masukkan nama pemainmu.",errLine:"Pilih satu garis vertikal.",errRung:"Ketuk slot untuk garis horizontalmu.",errDup:"Nama ini (atau perangkat ini) sudah ikut.",joinedOk:"Kamu sudah ikut!",copied:"Tersalin",winBanner:"🎉 Selamat! Kamu menang: {prize}",loseBanner:"Hasilmu: {prize}. Terima kasih sudah ikut!",colName:"Pemain",colLine:"Garis",colResult:"Hasil",defaultTitle:"Undian Hadiah",defaultWin:"MENANG",defaultLose:"KALAH"},
+th:{hostBadge:"ผู้ดำเนินรายการ: อากามามูชิ",hostName:"อากามามูชิ",eventSub:"จับสลากบันไดอามิดะของพันธมิตร UZG",kvLines:"เส้นทั้งหมด",kvWins:"เส้นที่ถูกรางวัล",kvJoined:"ผู้เข้าร่วม",joinTitle:"เข้าร่วมการจับสลาก",joinSub:"ใส่ชื่อผู้เล่นที่ใช้ใน Last War เลือกเส้นแนวตั้งที่ว่างหนึ่งเส้น และเพิ่มเส้นแนวนอนหนึ่งเส้น",step1:"ขั้นตอน 1 · ชื่อผู้เล่นของคุณ",namePh:"ชื่อผู้เล่น (จำเป็น)",step2:"ขั้นตอน 2 · เลือกเส้นแนวตั้งที่ว่างหนึ่งเส้น",step3:"ขั้นตอน 3 · แตะบันไดเพื่อเพิ่มเส้นแนวนอน",rungHint:"แตะช่องสีทองระหว่างสองเส้น หนึ่งคนเพิ่มได้หนึ่งเส้น",joinBtn:"เข้าร่วม",clearPick:"ล้างการเลือก",ladderTitle:"บันไดอามิดะ",playersTitle:"ผู้เข้าร่วมและผลลัพธ์",playersNone:"ยังไม่มีผู้เข้าร่วม มาเป็นคนแรกกัน!",winnersTitle:"ผู้ชนะ",copyWinners:"คัดลอกรายชื่อผู้ชนะ",shareTitle:"ประกาศสำหรับแชทพันธมิตร",urlLabel:"URL สำหรับเข้าร่วม",tabBoth:"JA + EN",tabShort:"แบบสั้น (≤500)",chars:"ตัวอักษร",copyBtn:"คัดลอกประกาศ",adminTitle:"ตั้งค่าผู้จัด",fTitle:"ชื่อการจับสลาก",fOpen:"เปิดรับสมัคร (เวลาท้องถิ่นของคุณ)",fClose:"ประกาศผล (เวลาท้องถิ่นของคุณ)",fTotal:"จำนวนเส้นทั้งหมด",fWinLabel:"ข้อความเมื่อถูกรางวัล",fWinCount:"จำนวนเส้นที่ถูกรางวัล",fLoseLabel:"ข้อความเมื่อไม่ถูกรางวัล",fExtra:"รางวัลเพิ่มเติม (บรรทัดละหนึ่ง: ข้อความ : จำนวน)",fMsg:"ข้อความถึงผู้เข้าร่วม",createBtn:"สร้าง / อัปเดตการจับสลาก",finalizeBtn:"ประกาศผลตอนนี้",resetBtn:"รีเซ็ตผู้เข้าร่วม",sbTitle:"เล่นร่วมกัน (Supabase)",foot1:"UZG AMIDA เป็นเครื่องมือแฟนเมดที่ไม่เป็นทางการ ดำเนินการโดยสมาชิกพันธมิตร UZG เซิร์ฟเวอร์ 472",foot2:"ไม่มีส่วนเกี่ยวข้องกับผู้พัฒนาหรือผู้เผยแพร่ Last War: Survival และไม่ใช้โลโก้ทางการ",resetQ:"รีเซ็ตทั้งหมดหรือไม่?",resetYes:"ใช่ รีเซ็ต",cancel:"ยกเลิก",statusBefore:"ยังไม่เปิดรับ",statusOpen:"เปิดรับสมัคร",statusClosed:"ปิดรับ — รอผล",statusFinal:"ประกาศผลแล้ว",errName:"กรุณาใส่ชื่อผู้เล่น",errLine:"กรุณาเลือกเส้นแนวตั้ง",errRung:"กรุณาแตะช่องสำหรับเส้นแนวนอน",errDup:"ชื่อนี้ (หรืออุปกรณ์นี้) เข้าร่วมแล้ว",joinedOk:"เข้าร่วมเรียบร้อย!",copied:"คัดลอกแล้ว",winBanner:"🎉 ยินดีด้วย! คุณได้รับ: {prize}",loseBanner:"ผลของคุณ: {prize} ขอบคุณที่เข้าร่วม!",colName:"ผู้เล่น",colLine:"เส้น",colResult:"ผลลัพธ์",defaultTitle:"จับสลากรางวัล",defaultWin:"ถูกรางวัล",defaultLose:"ไม่ถูกรางวัล"},
+vi:{hostBadge:"NGƯỜI DẪN: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Xổ số thang Amida của liên minh UZG",kvLines:"Tổng số đường",kvWins:"Số đường trúng",kvJoined:"Người tham gia",joinTitle:"Tham gia xổ số",joinSub:"Nhập tên người chơi bạn dùng trong Last War, chọn một đường dọc còn trống và thêm một đường ngang.",step1:"BƯỚC 1 · Tên người chơi của bạn",namePh:"Tên người chơi (bắt buộc)",step2:"BƯỚC 2 · Chọn một đường dọc còn trống",step3:"BƯỚC 3 · Chạm vào thang để thêm một đường ngang",rungHint:"Chạm vào ô vàng giữa hai đường. Mỗi người một đường ngang.",joinBtn:"Tham gia",clearPick:"Xóa lựa chọn",ladderTitle:"Thang Amida",playersTitle:"Người tham gia & kết quả",playersNone:"Chưa có ai tham gia. Hãy là người đầu tiên!",winnersTitle:"Người trúng thưởng",copyWinners:"Sao chép danh sách trúng thưởng",shareTitle:"Thông báo cho chat liên minh",urlLabel:"URL tham gia",tabBoth:"JA + EN",tabShort:"Ngắn (≤500)",chars:"ký tự",copyBtn:"Sao chép thông báo",adminTitle:"Cài đặt của người tổ chức",fTitle:"Tên buổi xổ số",fOpen:"Mở đăng ký (giờ địa phương của bạn)",fClose:"Chốt kết quả (giờ địa phương của bạn)",fTotal:"Tổng số đường",fWinLabel:"Nhãn trúng thưởng",fWinCount:"Số đường trúng",fLoseLabel:"Nhãn không trúng",fExtra:"Giải thưởng thêm (mỗi dòng một: Nhãn : số lượng)",fMsg:"Lời nhắn cho người tham gia",createBtn:"Tạo / cập nhật xổ số",finalizeBtn:"Chốt kết quả ngay",resetBtn:"Đặt lại người tham gia",sbTitle:"Chơi chung (Supabase)",foot1:"UZG AMIDA là công cụ không chính thức do người hâm mộ tạo, được vận hành bởi thành viên liên minh UZG ở máy chủ 472.",foot2:"Không liên kết với nhà phát triển hay nhà phát hành Last War: Survival. Không sử dụng logo chính thức.",resetQ:"Đặt lại tất cả?",resetYes:"Đúng, đặt lại",cancel:"Hủy",statusBefore:"Chưa mở",statusOpen:"Đang mở đăng ký",statusClosed:"Đã đóng — chờ kết quả",statusFinal:"Đã có kết quả",errName:"Vui lòng nhập tên người chơi.",errLine:"Vui lòng chọn một đường dọc.",errRung:"Vui lòng chạm vào ô để đặt đường ngang.",errDup:"Tên này (hoặc thiết bị này) đã tham gia.",joinedOk:"Bạn đã tham gia!",copied:"Đã sao chép",winBanner:"🎉 Chúc mừng! Bạn trúng: {prize}",loseBanner:"Kết quả của bạn: {prize}. Cảm ơn bạn đã tham gia!",colName:"Người chơi",colLine:"Đường",colResult:"Kết quả",defaultTitle:"Xổ số quà tặng",defaultWin:"TRÚNG",defaultLose:"TRƯỢT"},
+tr:{hostBadge:"SUNUCU: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"UZG ittifakı Amida merdiven çekilişi",kvLines:"Toplam çizgi",kvWins:"Kazanan çizgi",kvJoined:"Katılımcılar",joinTitle:"Çekilişe katıl",joinSub:"Last War'da kullandığın oyuncu adını yaz, boş bir dikey çizgi seç ve bir yatay basamak ekle.",step1:"ADIM 1 · Oyuncu adın",namePh:"Oyuncu adı (zorunlu)",step2:"ADIM 2 · Boş bir dikey çizgi seç",step3:"ADIM 3 · Merdivene dokunarak bir basamak ekle",rungHint:"İki çizgi arasındaki altın yuvaya dokun. Oyuncu başına bir basamak.",joinBtn:"Katıl",clearPick:"Seçimi temizle",ladderTitle:"Amida merdiveni",playersTitle:"Katılımcılar ve sonuçlar",playersNone:"Henüz katılımcı yok. İlk sen ol!",winnersTitle:"Kazananlar",copyWinners:"Kazanan listesini kopyala",shareTitle:"İttifak sohbeti duyurusu",urlLabel:"Katılım URL'si",tabBoth:"JA + EN",tabShort:"Kısa (≤500)",chars:"karakter",copyBtn:"Duyuruyu kopyala",adminTitle:"Organizatör ayarları",fTitle:"Çekiliş başlığı",fOpen:"Kayıt başlangıcı (yerel saatin)",fClose:"Sonuç kesinleşme (yerel saatin)",fTotal:"Toplam çizgi sayısı",fWinLabel:"Kazanan etiketi",fWinCount:"Kazanan çizgi sayısı",fLoseLabel:"Kaybeden etiketi",fExtra:"Ek ödüller (satır başına bir: Etiket : sayı)",fMsg:"Katılımcılara mesaj",createBtn:"Çekilişi oluştur / güncelle",finalizeBtn:"Sonuçları şimdi kesinleştir",resetBtn:"Katılımcıları sıfırla",sbTitle:"Ortak oyun (Supabase)",foot1:"UZG AMIDA, 472 sunucusundaki UZG ittifakı üyeleri tarafından işletilen resmi olmayan bir hayran aracıdır.",foot2:"Last War: Survival'ın geliştiricisi veya yayıncısıyla bağlantısı yoktur. Resmi logo kullanılmaz.",resetQ:"Her şey sıfırlansın mı?",resetYes:"Evet, sıfırla",cancel:"İptal",statusBefore:"Henüz açılmadı",statusOpen:"Kayıtlar açık",statusClosed:"Kapandı — sonuç bekleniyor",statusFinal:"Sonuçlar kesin",errName:"Oyuncu adını yaz.",errLine:"Bir dikey çizgi seç.",errRung:"Basamağın için bir yuvaya dokun.",errDup:"Bu ad (veya cihaz) zaten katıldı.",joinedOk:"Katıldın!",copied:"Kopyalandı",winBanner:"🎉 Tebrikler! Kazandığın: {prize}",loseBanner:"Sonucun: {prize}. Katıldığın için teşekkürler!",colName:"Oyuncu",colLine:"Çizgi",colResult:"Sonuç",defaultTitle:"Ödül Çekilişi",defaultWin:"KAZANDI",defaultLose:"KAYBETTİ"},
+it:{hostBadge:"PRESENTA: AKAMAMUSHI",hostName:"Akamamushi",eventSub:"Lotteria a scala Amida dell'alleanza UZG",kvLines:"Linee totali",kvWins:"Linee vincenti",kvJoined:"Partecipanti",joinTitle:"Partecipa alla lotteria",joinSub:"Inserisci il nome giocatore che usi in Last War, scegli una linea verticale libera e aggiungi un piolo orizzontale.",step1:"PASSO 1 · Il tuo nome giocatore",namePh:"Nome giocatore (obbligatorio)",step2:"PASSO 2 · Scegli una linea verticale libera",step3:"PASSO 3 · Tocca la scala per aggiungere un piolo",rungHint:"Tocca uno spazio dorato tra due linee. Un piolo per giocatore.",joinBtn:"Partecipa",clearPick:"Cancella selezione",ladderTitle:"Scala Amida",playersTitle:"Partecipanti e risultati",playersNone:"Nessun partecipante ancora. Sii il primo!",winnersTitle:"Vincitori",copyWinners:"Copia elenco vincitori",shareTitle:"Annuncio per la chat dell'alleanza",urlLabel:"URL di partecipazione",tabBoth:"JA + EN",tabShort:"Breve (≤500)",chars:"caratteri",copyBtn:"Copia annuncio",adminTitle:"Impostazioni organizzatore",fTitle:"Titolo della lotteria",fOpen:"Apertura iscrizioni (ora locale)",fClose:"Risultati definitivi (ora locale)",fTotal:"Numero totale di linee",fWinLabel:"Etichetta vincente",fWinCount:"Numero di linee vincenti",fLoseLabel:"Etichetta perdente",fExtra:"Premi extra (uno per riga: Etichetta : numero)",fMsg:"Messaggio ai partecipanti",createBtn:"Crea / aggiorna lotteria",finalizeBtn:"Rendi definitivi i risultati",resetBtn:"Azzera partecipanti",sbTitle:"Gioco condiviso (Supabase)",foot1:"UZG AMIDA è uno strumento non ufficiale creato dai fan, gestito dai membri dell'alleanza UZG sul server 472.",foot2:"Non è affiliato allo sviluppatore o all'editore di Last War: Survival. Non vengono usati loghi ufficiali.",resetQ:"Azzerare tutto?",resetYes:"Sì, azzera",cancel:"Annulla",statusBefore:"Non ancora aperto",statusOpen:"Iscrizioni aperte",statusClosed:"Chiuso — in attesa dei risultati",statusFinal:"Risultati definitivi",errName:"Inserisci il tuo nome giocatore.",errLine:"Scegli una linea verticale.",errRung:"Tocca uno spazio per il tuo piolo.",errDup:"Questo nome (o dispositivo) partecipa già.",joinedOk:"Sei dentro!",copied:"Copiato",winBanner:"🎉 Congratulazioni! Hai vinto: {prize}",loseBanner:"Il tuo risultato: {prize}. Grazie per aver partecipato!",colName:"Giocatore",colLine:"Linea",colResult:"Risultato",defaultTitle:"Lotteria a premi",defaultWin:"VINTO",defaultLose:"PERSO"}
+};
+</script>
+<script>
+"use strict";
+/* ============ helpers & storage ============ */
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var deviceId=store.get("uzg_device",null);
+if(!deviceId){deviceId="d-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);store.set("uzg_device",deviceId)}
+var lang=store.get("uzg_lang","ja");
+if(!I18N[lang])lang="ja";
+function t(k,vars){var s=(I18N[lang]&&I18N[lang][k])||I18N.en[k]||I18N.ja[k]||k;if(vars){for(var key in vars){s=s.split("{"+key+"}").join(String(vars[key]))}}return s}
+function toast(msg){var el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove("show")},2600)}
+/* ============ display mode: participant (default) / admin ============ */
+/* Admin mode is active when the file is served as admin.html, or when ?admin=1 is in the URL. */
+var adminMode=false;
+try{adminMode=/(^|\/)admin\.html$/i.test(window.location.pathname)||new URLSearchParams(window.location.search).get("admin")==="1"}catch(e){}
+var adminUnlocked=false;
+if(!adminMode){
+  /* Participant mode: organizer settings, Supabase settings, the announcement
+     generator and the winners-copy button are removed from the DOM entirely,
+     so they cannot be shown or operated. No link to admin mode is provided. */
+  ["lockCard","shareCard","adminCard","resetModal"].forEach(function(id){var el=document.getElementById(id);if(el&&el.parentNode)el.parentNode.removeChild(el)});
+  var cwb=document.getElementById("copyWinnersBtn");
+  if(cwb){var p=cwb.parentNode;if(p&&(p.className||"").indexOf("rowbtns")>=0&&p.parentNode)p.parentNode.removeChild(p);else if(cwb.parentNode)cwb.parentNode.removeChild(cwb)}
+}else{
+  /* Admin mode: keep the settings sections hidden until the passcode lock is released. */
+  var _ac=document.getElementById("adminCard");if(_ac)_ac.style.display="none";
+  var _sc=document.getElementById("shareCard");if(_sc)_sc.style.display="none";
+}
+/* ============ state ============ */
+var ROWS=12;
+function defaultLottery(){var now=Date.now();return{title:"景品抽選会",openAt:new Date(now-3600e3).toISOString(),closeAt:new Date(now+24*3600e3).toISOString(),total:20,winLabel:"当たり",winCount:14,loseLabel:"はずれ",extra:[],message:"",finalized:false,slotPrize:null}}
+var state=store.get("uzg_amida_state_v1",null);
+if(!state||!state.lottery){state={lottery:defaultLottery(),entries:[]}}
+function save(){store.set("uzg_amida_state_v1",state)}
+/* ============ Supabase shared mode (REST + Realtime) ============ */
+var SB_DEFAULT_URL="https://psneyvjkuzlvdpyufavd.supabase.co";
+var SB_DEFAULT_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBzbmV5dmprdXpsdmRweXVmYXZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNTUxNTYsImV4cCI6MjExMTkzMTE1Nn0.8nZOAvLxeYnUEq-3zXTIl1UfPYxvU2jauIerXho6dHE";
+var sbMode=false,sbLotteryId=null,sbChannel=null,sbBusy=false,sbReloadQueued=false;
+function sbUrl(){return store.get("uzg_sb_url","")||SB_DEFAULT_URL}
+function sbKey(){return store.get("uzg_sb_key","")||SB_DEFAULT_KEY}
+function sbFetch(path,opts){opts=opts||{};var h={"apikey":sbKey(),"Authorization":"Bearer "+sbKey(),"Content-Type":"application/json"};if(opts.headers){for(var k in opts.headers)h[k]=opts.headers[k]}opts.headers=h;return fetch(sbUrl()+"/rest/v1/"+path,opts).then(function(r){if(!r.ok){return r.text().then(function(tx){var e=new Error("SB "+r.status+" "+tx);e.status=r.status;throw e})}if(r.status===204)return null;return r.text().then(function(tx){return tx?JSON.parse(tx):null})})}
+function parseWinTypes(v){if(!v)return[];if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){return[]}}if(!Array.isArray(v))return[];return v.map(function(e){if(typeof e==="string")return{label:e,count:1};return{label:e.label||e.name||"",count:parseInt(e.count,10)||0}}).filter(function(e){return e.label&&e.count>0})}
+function slotPrizeFromPositions(L,positions){if(!positions||!positions.length)return null;var slots=[];for(var i=0;i<L.total;i++)slots.push(null);var labels=[];prizesList(L).forEach(function(pp){for(var n=0;n<pp.count;n++)labels.push(pp.label)});var sorted=positions.slice().sort(function(a,b){return a-b});for(var j=0;j<sorted.length&&j<labels.length;j++){if(sorted[j]>=0&&sorted[j]<L.total)slots[sorted[j]]=labels[j]}return slots}
+function applyDbLottery(row){var L=state.lottery;L.title=row.title||L.title;L.openAt=row.opens_at||L.openAt;L.closeAt=row.closes_at||L.closeAt;L.total=row.total_lines||L.total;if(row.win_count!=null)L.winCount=row.win_count;L.winLabel=row.win_label||L.winLabel;L.loseLabel=row.lose_label||L.loseLabel;L.extra=parseWinTypes(row.win_types);L.message=row.message||"";L.finalized=(row.status==="finalized");L.slotPrize=L.finalized?slotPrizeFromPositions(L,row.win_positions):null}
+function recomputeResults(){var L=state.lottery;state.entries.forEach(function(e){if(L.finalized&&L.slotPrize){var r=trace(e.line);e.resultCol=r.end;e.resultPrize=L.slotPrize[r.end]||L.loseLabel;e.won=!!L.slotPrize[r.end]}else{e.won=null;e.resultPrize=null}})}
+function sbApplyData(lotRow,parts,rungs){applyDbLottery(lotRow);var rungByPart={};(rungs||[]).forEach(function(rg){rungByPart[rg.participant_id]=rg});state.entries=(parts||[]).filter(function(pp){return rungByPart[pp.id]}).map(function(pp){var rg=rungByPart[pp.id];return{id:pp.id,name:pp.player_name,device:pp.device_id,line:pp.line_index,rungRow:rg.y_pos,rungCol:rg.left_index,ts:new Date(pp.created_at).getTime(),won:null,resultPrize:null}});recomputeResults();save();var ae=document.activeElement;if(!ae||String(ae.id||"").charAt(0)!=="f")fillForm();renderAll()}
+function sbReload(){if(!sbLotteryId)return Promise.resolve(false);return sbFetch("lotteries?select=*&id=eq."+encodeURIComponent(sbLotteryId)).then(function(rows){if(!rows||!rows.length)throw new Error("lottery not found");var lot=rows[0];return Promise.all([sbFetch("participants?select=*&lottery_id=eq."+encodeURIComponent(sbLotteryId)+"&order=created_at.asc"),sbFetch("rungs?select=*&lottery_id=eq."+encodeURIComponent(sbLotteryId))]).then(function(res){sbApplyData(lot,res[0]||[],res[1]||[]);return true})})}
+function sbScheduleReload(){if(sbReloadQueued)return;sbReloadQueued=true;setTimeout(function(){sbReloadQueued=false;sbReload().catch(function(){})},350)}
+function sbSubscribe(){if(sbChannel||typeof WebSocket==="undefined"||!sbLotteryId)return;var refId=sbLotteryId;var ws;try{ws=new WebSocket(sbUrl().replace(/^http/,"ws")+"/realtime/v1/websocket?apikey="+encodeURIComponent(sbKey())+"&vsn=1.0.0")}catch(e){return}sbChannel=ws;var refCounter=1,hb=null;ws.onopen=function(){var changes=[{event:"*",schema:"public",table:"lotteries",filter:"id=eq."+refId},{event:"*",schema:"public",table:"participants",filter:"lottery_id=eq."+refId},{event:"*",schema:"public",table:"rungs",filter:"lottery_id=eq."+refId}];try{ws.send(JSON.stringify({topic:"realtime:uzg-amida",event:"phx_join",payload:{config:{broadcast:{ack:false,self:false},presence:{key:""},postgres_changes:changes}},ref:String(refCounter),join_ref:String(refCounter)}))}catch(e){}hb=setInterval(function(){try{ws.send(JSON.stringify({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++refCounter)}))}catch(e){}},25000)};ws.onmessage=function(ev){try{var msg=JSON.parse(ev.data);if(msg.event==="postgres_changes")sbScheduleReload()}catch(e){}};ws.onclose=function(){if(hb)clearInterval(hb);if(sbChannel===ws)sbChannel=null;if(sbMode&&sbLotteryId===refId)setTimeout(sbSubscribe,4000)};ws.onerror=function(){try{ws.close()}catch(e){}}}
+function simpleHash(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+"-"+(h1>>>0).toString(16)}
+function sbCreateLottery(payload){var token="adm-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e12).toString(36);var body={title:payload.title,opens_at:payload.openAt,closes_at:payload.closeAt,total_lines:payload.total,win_count:payload.winCount,win_label:payload.winLabel,lose_label:payload.loseLabel,win_types:payload.extra,message:payload.message,admin_token_hash:simpleHash(token),status:"open",win_positions:[]};return sbFetch("lotteries",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify(body)}).then(function(rows){var row=Array.isArray(rows)?rows[0]:rows;if(!row||!row.id)throw new Error("create failed");sbLotteryId=row.id;store.set("uzg_sb_lottery_id",row.id);store.set("uzg_sb_admin_"+row.id,token);return sbReload()})}
+function sbJoin(name,line,rung){return sbFetch("participants",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify({lottery_id:sbLotteryId,player_name:name,device_id:deviceId,line_index:line})}).then(function(rows){var pp=Array.isArray(rows)?rows[0]:rows;if(!pp||!pp.id)throw new Error("join failed");return sbFetch("rungs",{method:"POST",headers:{"Prefer":"return=representation"},body:JSON.stringify({lottery_id:sbLotteryId,participant_id:pp.id,left_index:rung.col,y_pos:rung.row})})})}
+function sbPushFinalize(){if(!sbMode||!sbLotteryId)return;var L=state.lottery;var positions=[];(L.slotPrize||[]).forEach(function(v,i){if(v)positions.push(i)});sbFetch("lotteries?id=eq."+encodeURIComponent(sbLotteryId),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({status:"finalized",win_positions:positions})}).then(function(){sbScheduleReload()}).catch(function(){})}
+function sbResubscribe(){if(sbChannel){try{sbChannel.close()}catch(e){}sbChannel=null}sbSubscribe()}
+function sbInit(){var qid=null;try{qid=new URLSearchParams(window.location.search).get("lottery")}catch(e){}if(qid)sbLotteryId=qid;else if(!sbLotteryId)sbLotteryId=store.get("uzg_sb_lottery_id",null);var path=sbLotteryId?("lotteries?select=*&id=eq."+encodeURIComponent(sbLotteryId)):("lotteries?select=*&order=created_at.desc&limit=1");sbFetch(path).then(function(rows){if(rows&&rows.length){sbLotteryId=rows[0].id;store.set("uzg_sb_lottery_id",sbLotteryId);return sbReload().then(function(){sbMode=true;sbStatusRender();sbSubscribe()})}sbMode=true;sbStatusRender()}).catch(function(){sbMode=false;sbStatusRender()})}
+function prizesList(L){var p=[{label:L.winLabel,count:L.winCount}];(L.extra||[]).forEach(function(e){p.push(e)});return p.filter(function(e){return e.count>0&&e.label})}
+function totalWins(L){return prizesList(L).reduce(function(a,e){return a+e.count},0)}
+function myEntry(){for(var i=0;i<state.entries.length;i++){if(state.entries[i].device===deviceId)return state.entries[i]}return null}
+function statusOf(){var L=state.lottery,now=Date.now();if(L.finalized)return"final";if(now<new Date(L.openAt).getTime())return"before";if(now<new Date(L.closeAt).getTime())return"open";return"closed"}
+/* ============ dates: JST + local, dual display ============ */
+function fmtDT(iso,tz){try{return new Intl.DateTimeFormat(lang,{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))}catch(e){return new Date(iso).toLocaleString()}}
+function fmtDualHTML(iso){var localTz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"Local");return "JST: <b>"+esc(fmtDT(iso,"Asia/Tokyo"))+"</b><br>"+esc(localTz)+": <b>"+esc(fmtDT(iso,localTz))+"</b>"}
+function toLocalInput(iso){var d=new Date(iso);var p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())}
+/* ============ amida logic ============ */
+var pick={line:null,rung:null};
+function rungAt(row,col){for(var i=0;i<state.entries.length;i++){var e=state.entries[i];if(e.rungRow===row&&e.rungCol===col)return e}return null}
+function slotFree(row,col){if(rungAt(row,col))return false;if(rungAt(row,col-1)||rungAt(row,col+1))return false;if(pick.rung&&pick.rung.row===row&&(Math.abs(pick.rung.col-col)<=1))return false;return true}
+function trace(start){var L=state.lottery,pos=start,pts=[[start,-1]];for(var r=0;r<ROWS;r++){if(pos>0&&rungAt(r,pos-1)){pos--}else if(pos<L.total-1&&rungAt(r,pos)){pos++}pts.push([pos,r])}return{end:pos,pts:pts}}
+function finalize(auto){var L=state.lottery;if(L.finalized)return;var slots=[];for(var i=0;i<L.total;i++)slots.push(null);var order=[];for(var j=0;j<L.total;j++)order.push(j);for(var k=order.length-1;k>0;k--){var m=Math.floor(Math.random()*(k+1));var tmp=order[k];order[k]=order[m];order[m]=tmp}var idx=0;prizesList(L).forEach(function(p){for(var n=0;n<p.count&&idx<order.length;n++,idx++){slots[order[idx]]=p.label}});L.slotPrize=slots;L.finalized=true;state.entries.forEach(function(e){var r=trace(e.line);e.resultCol=r.end;e.resultPrize=slots[r.end]||L.loseLabel;e.won=!!slots[r.end]});save();renderAll();sbPushFinalize();if(!auto)toast(t("finalizedOk"));celebrate()}
+function rawSlotFree(row,col){if(rungAt(row,col))return false;if(rungAt(row,col-1)||rungAt(row,col+1))return false;return true}
+/* ============ rendering ============ */
+var DX=56,PAD=36,TOPY=64,DY=30,BOTH=58;
+function colX(i){return PAD+i*DX}
+function rowY(r){return TOPY+r*DY}
+var traceSet=null,shareMode="ja";
+function applyI18n(){document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar")?"rtl":"ltr";var els=document.querySelectorAll("[data-i18n]");for(var i=0;i<els.length;i++){els[i].textContent=t(els[i].getAttribute("data-i18n"))}$("#nameInput").placeholder=t("namePh");$("#langSel").value=lang}
+function renderEvent(){var L=state.lottery,st=statusOf();$("#evTitle").textContent=L.title;var pill=$("#evStatus");pill.textContent=t(st==="final"?"statusFinal":st==="open"?"statusOpen":st==="before"?"statusBefore":"statusClosed");pill.className="status-pill"+(st==="open"?" open":st==="final"?" final":"");$("#evTimes").innerHTML="<div style='margin-bottom:6px'><span class='num' style='color:var(--gold);font-weight:700;letter-spacing:.1em'>OPEN</span><br>"+fmtDualHTML(L.openAt)+"</div><div><span class='num' style='color:var(--gold);font-weight:700;letter-spacing:.1em'>RESULT</span><br>"+fmtDualHTML(L.closeAt)+"</div>";$("#kvTotal").textContent=L.total;$("#kvWin").textContent=totalWins(L);$("#kvJoined").textContent=state.entries.length;var msg=$("#evMsg");if(L.message){msg.style.display="block";msg.textContent=L.message}else{msg.style.display="none"}var mr=$("#myResult");var me=myEntry();if(L.finalized&&me){mr.innerHTML="<div class='winbanner'>"+esc(me.won?t("winBanner",{prize:me.resultPrize}):t("loseBanner",{prize:me.resultPrize}))+"</div>"}else{mr.innerHTML=""}$("#traceBtns").style.display=L.finalized?"flex":"none"}
+function lineTaken(i){for(var k=0;k<state.entries.length;k++){if(state.entries[k].line===i)return state.entries[k]}return null}
+function renderLines(){var L=state.lottery,st=statusOf(),me=myEntry(),wrap=$("#lineBtns"),html="";for(var i=0;i<L.total;i++){var tk=lineTaken(i);var dis=tk||me||st!=="open";html+="<button type='button' class='linebtn"+(pick.line===i?" sel":"")+"' data-line='"+i+"'"+(dis?" disabled":"")+">"+(i+1)+(tk?"<small>"+esc(tk.name)+"</small>":"")+"</button>"}wrap.innerHTML=html;var btns=wrap.querySelectorAll("button");for(var b=0;b<btns.length;b++){btns[b].addEventListener("click",function(){pick.line=parseInt(this.getAttribute("data-line"),10);renderLines();renderLadder()})}}
+function tracePoints(start){var L=state.lottery,pos=start,pts=[[colX(start),TOPY-18]];for(var r=0;r<ROWS;r++){var y=rowY(r);pts.push([colX(pos),y]);if(pos>0&&rungAt(r,pos-1)){pos--;pts.push([colX(pos),y])}else if(pos<L.total-1&&rungAt(r,pos)){pos++;pts.push([colX(pos),y])}}pts.push([colX(pos),TOPY+ROWS*DY+10]);return pts}
+function renderLadder(){var L=state.lottery,W=PAD*2+(L.total-1)*DX,H=TOPY+ROWS*DY+BOTH,svg=$("#ladderSvg");var s="";var st=statusOf(),me=myEntry(),canPick=(st==="open"&&!me);for(var i=0;i<L.total;i++){var tk=lineTaken(i);s+="<text class='topname num' x='"+colX(i)+"' y='18' text-anchor='middle' font-size='15' font-weight='700'>"+(i+1)+"</text>";if(tk){var nm=tk.name.length>7?tk.name.slice(0,7)+"…":tk.name;s+="<text class='topname' x='"+colX(i)+"' y='38' text-anchor='middle'>"+esc(nm)+"</text>"}s+="<line class='vline' x1='"+colX(i)+"' y1='"+(TOPY-16)+"' x2='"+colX(i)+"' y2='"+(TOPY+ROWS*DY+10)+"'/>"}if(canPick){for(var r=0;r<ROWS;r++){for(var c=0;c<L.total-1;c++){var isPick=pick.rung&&pick.rung.row===r&&pick.rung.col===c;if(isPick){s+="<rect class='slot picked' data-row='"+r+"' data-col='"+c+"' x='"+(colX(c)+4)+"' y='"+(rowY(r)-11)+"' width='"+(DX-8)+"' height='22' rx='6'/>"}else if(rawSlotFree(r,c)&&slotFree(r,c)){s+="<rect class='slot' data-row='"+r+"' data-col='"+c+"' x='"+(colX(c)+4)+"' y='"+(rowY(r)-11)+"' width='"+(DX-8)+"' height='22' rx='6'/>"}}}}state.entries.forEach(function(e){s+="<line class='rung' x1='"+colX(e.rungCol)+"' y1='"+rowY(e.rungRow)+"' x2='"+colX(e.rungCol+1)+"' y2='"+rowY(e.rungRow)+"'/>"});var traces=traceSet;if(!traces&&L.finalized&&me){traces=[me.line]}if(traces){traces.forEach(function(start){var pts=tracePoints(start);s+="<polyline class='trace' points='"+pts.map(function(p){return p[0]+","+p[1]}).join(" ")+"'/>"});}for(var j=0;j<L.total;j++){var lab,fill;if(L.finalized&&L.slotPrize){lab=L.slotPrize[j]||L.loseLabel;fill=L.slotPrize[j]?"#d4af37":"var(--faint)"}else{lab="?";fill="var(--faint)"}if(lab.length>6)lab=lab.slice(0,6)+"…";s+="<text class='botlabel' x='"+colX(j)+"' y='"+(H-26)+"' text-anchor='middle' style='fill:"+fill+"'>"+esc(lab)+"</text>";s+="<text class='botlabel num' x='"+colX(j)+"' y='"+(H-8)+"' text-anchor='middle' style='fill:var(--faint)' font-size='10'>"+(j+1)+"</text>"}svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=s}
+function renderPlayers(){var L=state.lottery;$("#playersSub").textContent=state.entries.length+" / "+L.total+(L.finalized?"":" · "+t("pendingNote"));var w=$("#playersWrap");if(!state.entries.length){w.innerHTML="<p class='hint'>"+esc(t("playersNone"))+"</p>"}else{var h="<table class='list'><tr><th>"+esc(t("colName"))+"</th><th>"+esc(t("colLine"))+"</th><th>"+esc(t("colResult"))+"</th></tr>";state.entries.forEach(function(e){h+="<tr><td>"+esc(e.name)+"</td><td class='num'>"+(e.line+1)+"</td><td>"+(L.finalized?(e.won?"<span class='win-tag'>"+esc(e.resultPrize)+"</span>":"<span class='lose-tag'>"+esc(e.resultPrize)+"</span>"):"—")+"</td></tr>"});w.innerHTML=h+"</table>"}var wb=$("#winnersBlock");if(L.finalized){var winners=state.entries.filter(function(e){return e.won});var groups={};winners.forEach(function(e){(groups[e.resultPrize]=groups[e.resultPrize]||[]).push(e.name)});var wh="";Object.keys(groups).forEach(function(g){wh+="<p style='margin:6px 0'><span class='win-tag'>"+esc(g)+"</span> <b>"+groups[g].length+"</b></p><p style='margin:2px 0 10px'>"+groups[g].map(esc).join("、 ")+"</p>"});$("#winnersList").innerHTML=wh||"<p class='hint'>—</p>";wb.style.display="block"}else{wb.style.display="none"}var ji=$("#joinedInfo");var me=myEntry();ji.textContent=me?t("youJoined",{name:me.name,line:me.line+1}):""}
+function renderAll(){renderEvent();renderLines();renderLadder();renderPlayers();renderShare()}
+/* ============ announcement ============ */
+function announcement(mode){var L=state.lottery,url=$("#urlInput").value.trim(),wins=totalWins(L),pd=prizesList(L).map(function(p){return p.label+"×"+p.count}).join(" / ");var oJ=fmtDT(L.openAt,"Asia/Tokyo"),cJ=fmtDT(L.closeAt,"Asia/Tokyo"),cU=fmtDT(L.closeAt,"UTC");var ja=["【UZG AMIDA 抽選会のお知らせ】","■ "+L.title,"主催：UZG連盟（SERVER 472）／司会：赤まむし","参加受付："+oJ+"（JST）〜","結果確定："+cJ+"（JST）／ "+cU+"（UTC）","当たり："+wins+"本（"+pd+"）","","▼参加方法","1. 下記の参加用URLを開く","2. Last Warのプレイヤー名を入力","3. 空いている縦線を1本選ぶ","4. 好きな場所に横線を1本追加して参加完了！","","▼参加用URL",url||"（連盟チャットで共有されたリンクから参加してください）"];if(L.message){ja.push("","■主催者より",L.message)}var en=["[UZG AMIDA LOTTERY]","■ "+L.title,"Host: UZG Alliance (SERVER 472) / MC: Akamamushi","Entries open: "+oJ+" (JST)","Results: "+cJ+" (JST) / "+cU+" (UTC)","Winning lines: "+wins+" ("+pd+")","","HOW TO JOIN","1. Open the participation URL below","2. Enter your Last War player name","3. Pick one free vertical line","4. Add one horizontal rung anywhere you like — done!","","PARTICIPATION URL",url||"(Please join from the link shared in the alliance chat)"];if(L.message){en.push("","From the host:",L.message)}if(mode==="ja")return ja.join("\n");if(mode==="en")return en.join("\n");if(mode==="both")return ja.join("\n")+"\n\n━━━━━━━━━━━━\n\n"+en.join("\n");var short="【UZG AMIDA】"+L.title+"｜結果確定 "+cJ+" JST｜当たり"+wins+"本｜参加方法：URLを開き名前を入力→空き線を1本選択→横線を1本追加で完了！ "+(url||"");if(short.length>500)short=short.slice(0,499)+"…";return short}
+function renderShare(){if(!document.getElementById("shareText"))return;var txt=announcement(shareMode);$("#shareText").value=txt;$("#shareCount").textContent=txt.length}
+function copyText(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(t("copied"))},function(){fallbackCopy(txt)})}else{fallbackCopy(txt)}}
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){}document.body.removeChild(ta)}
+/* ============ confetti ============ */
+function celebrate(){if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cv=$("#confetti"),ctx=cv.getContext("2d");cv.width=window.innerWidth;cv.height=window.innerHeight;var colors=["#d4af37","#f1d27a","#ffffff","#7ea0ff","#ff5d47"];var ps=[];for(var i=0;i<170;i++){ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.5,w:5+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3.2,vx:-1+Math.random()*2,rot:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,c:colors[i%colors.length]})}var start=Date.now();(function frame(){var el=Date.now()-start;ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});if(el<2800){requestAnimationFrame(frame)}else{ctx.clearRect(0,0,cv.width,cv.height);cv.width=0;cv.height=0}})()}
+/* ============ events ============ */
+function joinErr(m){$("#joinErr").textContent=m||""}
+$("#joinBtn").addEventListener("click",function(){var L=state.lottery,st=statusOf();joinErr("");if(st==="before")return joinErr(t("errNotOpen"));if(st!=="open")return joinErr(t("errClosed"));var name=$("#nameInput").value.trim();if(!name)return joinErr(t("errName"));var norm=name.toLowerCase();for(var i=0;i<state.entries.length;i++){if(state.entries[i].device===deviceId||state.entries[i].name.toLowerCase()===norm)return joinErr(t("errDup"))}if(pick.line==null)return joinErr(t("errLine"));if(lineTaken(pick.line))return joinErr(t("errTaken"));if(!pick.rung)return joinErr(t("errRung"));if(!rawSlotFree(pick.rung.row,pick.rung.col))return joinErr(t("errSlot"));var line=pick.line,rung={row:pick.rung.row,col:pick.rung.col};if(sbMode){if(!sbLotteryId)return joinErr(lang==="ja"?"共有抽選会がまだ作成されていません。管理者が抽選会を作成してください。":"No shared lottery yet. Ask the organizer to create one.");if(sbBusy)return;sbBusy=true;var jb=$("#joinBtn");jb.disabled=true;sbJoin(name,line,rung).then(function(){store.set("uzg_name",name);pick={line:null,rung:null};return sbReload()}).then(function(){toast(t("joinedOk"))}).catch(function(e){var msg=(e&&e.message)||"";if(/line_index/.test(msg))joinErr(t("errTaken"));else if(/player_name|device_id|duplicate|23505/.test(msg))joinErr(t("errDup"));else joinErr(lang==="ja"?"参加登録に失敗しました。通信状態を確認してもう一度お試しください。":"Join failed. Check your connection and try again.");sbReload().catch(function(){})}).then(function(){sbBusy=false;jb.disabled=false});return}state.entries.push({id:"e-"+Date.now().toString(36),name:name,device:deviceId,line:line,rungRow:rung.row,rungCol:rung.col,ts:Date.now(),won:null,resultPrize:null});store.set("uzg_name",name);pick={line:null,rung:null};save();renderAll();toast(t("joinedOk"))});
+$("#clearPickBtn").addEventListener("click",function(){pick={line:null,rung:null};joinErr("");renderLines();renderLadder()});
+$("#ladderSvg").addEventListener("click",function(ev){var tg=ev.target;if(tg&&tg.classList&&tg.classList.contains("slot")){pick.rung={row:parseInt(tg.getAttribute("data-row"),10),col:parseInt(tg.getAttribute("data-col"),10)};joinErr("");renderLadder()}});
+$("#traceMineBtn").addEventListener("click",function(){var me=myEntry();if(me){traceSet=[me.line];renderLadder()}});
+$("#traceAllBtn").addEventListener("click",function(){traceSet=state.entries.filter(function(e){return e.won}).map(function(e){return e.line});renderLadder()});
+var _cwBtn=$("#copyWinnersBtn");if(_cwBtn){_cwBtn.addEventListener("click",function(){var L=state.lottery;var winners=state.entries.filter(function(e){return e.won});var groups={};winners.forEach(function(e){(groups[e.resultPrize]=groups[e.resultPrize]||[]).push(e.name)});var lines=["【"+t("winnersTitle")+"】"+L.title];Object.keys(groups).forEach(function(g){lines.push("","■ "+g+"（"+groups[g].length+"）");groups[g].forEach(function(n){lines.push("・"+n)})});copyText(lines.join("\n"))})}
+var tabBtns=document.querySelectorAll("#shareTabs .tab");for(var tb=0;tb<tabBtns.length;tb++){tabBtns[tb].addEventListener("click",function(){shareMode=this.getAttribute("data-mode");for(var x=0;x<tabBtns.length;x++)tabBtns[x].classList.remove("sel");this.classList.add("sel");renderShare()})}
+var _urlIn=$("#urlInput");if(_urlIn)_urlIn.addEventListener("input",renderShare);
+var _csBtn=$("#copyShareBtn");if(_csBtn)_csBtn.addEventListener("click",function(){copyText($("#shareText").value)});
+/* ============ admin ============ */
+function fillForm(){if(!document.getElementById("fTitle"))return;var L=state.lottery;$("#fTitle").value=L.title;$("#fOpen").value=toLocalInput(L.openAt);$("#fClose").value=toLocalInput(L.closeAt);$("#fTotal").value=L.total;$("#fWinLabel").value=L.winLabel;$("#fWinCount").value=L.winCount;$("#fLoseLabel").value=L.loseLabel;$("#fExtra").value=(L.extra||[]).map(function(e){return e.label+" : "+e.count}).join("\n");$("#fMsg").value=L.message||""}
+if(adminMode){
+$("#createBtn").addEventListener("click",function(){var L=state.lottery;$("#adminErr").textContent="";var total=parseInt($("#fTotal").value,10),wc=parseInt($("#fWinCount").value,10);var open=new Date($("#fOpen").value),close=new Date($("#fClose").value);var extra=[];$("#fExtra").value.split("\n").forEach(function(line){var m=line.split(/[:：]/);if(m.length>=2){var c=parseInt(m[1],10);if(m[0].trim()&&!isNaN(c)&&c>0)extra.push({label:m[0].trim(),count:c})}});var winsTotal=(isNaN(wc)?0:wc)+extra.reduce(function(a,e){return a+e.count},0);if(isNaN(total)||total<2||total>50||isNaN(wc)||wc<0||winsTotal>total||isNaN(open.getTime())||isNaN(close.getTime())||open>=close){$("#adminErr").textContent=t("errAdmin");return}var payload={title:$("#fTitle").value.trim()||L.title,openAt:open.toISOString(),closeAt:close.toISOString(),total:total,winLabel:$("#fWinLabel").value.trim()||L.winLabel,winCount:wc,loseLabel:$("#fLoseLabel").value.trim()||L.loseLabel,extra:extra,message:$("#fMsg").value};if(sbMode){if(sbBusy)return;sbBusy=true;var cb=$("#createBtn");cb.disabled=true;sbCreateLottery(payload).then(function(){sbResubscribe();toast(t("createdOk"))}).catch(function(){$("#adminErr").textContent=(lang==="ja"?"Supabaseへの抽選会作成に失敗しました。通信状態を確認してください。":"Failed to create the lottery on Supabase. Check your connection.")}).then(function(){sbBusy=false;cb.disabled=false});return}if(state.entries.length&&total!==L.total){$("#adminErr").textContent=(lang==="ja")?"参加者がいるため総本数は変更できません。先にリセットしてください。":"Total lines cannot change while entries exist. Reset first.";return}var prizeChanged=(wc!==L.winCount||payload.winLabel!==L.winLabel||JSON.stringify(extra)!==JSON.stringify(L.extra||[]));L.title=payload.title;L.openAt=payload.openAt;L.closeAt=payload.closeAt;L.total=total;L.winLabel=payload.winLabel;L.winCount=wc;L.loseLabel=payload.loseLabel;L.extra=extra;L.message=payload.message;if(L.finalized&&prizeChanged){L.finalized=false;L.slotPrize=null;state.entries.forEach(function(e){e.won=null;e.resultPrize=null})}traceSet=null;save();renderAll();toast(t("createdOk"))});
+$("#finalizeBtn").addEventListener("click",function(){finalize(false)});
+$("#resetBtn").addEventListener("click",function(){$("#resetModal").classList.add("show")});
+$("#resetNo").addEventListener("click",function(){$("#resetModal").classList.remove("show")});
+$("#resetYes").addEventListener("click",function(){$("#resetModal").classList.remove("show");if(sbMode&&sbLotteryId){var L=state.lottery;sbCreateLottery({title:L.title,openAt:L.openAt,closeAt:L.closeAt,total:L.total,winLabel:L.winLabel,winCount:L.winCount,loseLabel:L.loseLabel,extra:L.extra||[],message:L.message||""}).then(function(){sbResubscribe();pick={line:null,rung:null};traceSet=null;toast(t("createdOk"))}).catch(function(){toast(lang==="ja"?"リセットに失敗しました":"Reset failed")});return}state.entries=[];state.lottery.finalized=false;state.lottery.slotPrize=null;pick={line:null,rung:null};traceSet=null;save();renderAll()});
+}
+/* ============ admin passcode lock (admin mode only) ============ */
+/* Only the SHA-256 hash of the passcode is stored on this device (localStorage);
+   the passcode itself is never saved. */
+var PASS_HASH_KEY="uzg_admin_passhash";
+function sha256Hex(str){if(window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.TextEncoder){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){var out="";var bytes=new Uint8Array(buf);for(var i=0;i<bytes.length;i++){out+=("0"+bytes[i].toString(16)).slice(-2)}return out}).catch(function(){return "fallback-"+simpleHash(str)})}return Promise.resolve("fallback-"+simpleHash(str))}
+function passHashSaved(){try{return localStorage.getItem(PASS_HASH_KEY)||""}catch(e){return ""}}
+function setupLock(){
+  var card=document.getElementById("lockCard");if(!card)return;
+  var isSet=!!passHashSaved();
+  card.style.display="";
+  $("#lockTitle").textContent=t(isSet?"lockEnterTitle":"lockSetTitle");
+  $("#lockSub").textContent=t(isSet?"lockEnterSub":"lockSetSub");
+  $("#lockSetForm").style.display=isSet?"none":"";
+  $("#lockEnterForm").style.display=isSet?"":"none";
+  $("#passNew").placeholder=t("lockNewPh");
+  $("#passConfirm").placeholder=t("lockConfirmPh");
+  $("#passInput").placeholder=t("lockPh");
+}
+function unlockAdmin(){
+  adminUnlocked=true;
+  var lc=document.getElementById("lockCard");if(lc)lc.style.display="none";
+  var ac=document.getElementById("adminCard");if(ac)ac.style.display="";
+  var sc=document.getElementById("shareCard");if(sc)sc.style.display="";
+  fillForm();renderShare();
+}
+if(adminMode){
+  setupLock();
+  $("#passSetBtn").addEventListener("click",function(){
+    var a=$("#passNew").value,b=$("#passConfirm").value,err=$("#lockErr1");err.textContent="";
+    if(!a||a.length<4){err.textContent=t("lockErrShort");return}
+    if(a!==b){err.textContent=t("lockErrMatch");return}
+    sha256Hex(a).then(function(h){try{localStorage.setItem(PASS_HASH_KEY,h)}catch(e){}$("#passNew").value="";$("#passConfirm").value="";toast(t("lockSetOk"));unlockAdmin()});
+  });
+  $("#passUnlockBtn").addEventListener("click",function(){
+    var v=$("#passInput").value,err=$("#lockErr2");err.textContent="";
+    var saved=passHashSaved();if(!saved){setupLock();return}
+    sha256Hex(v).then(function(h){if(h===saved){$("#passInput").value="";unlockAdmin()}else{err.textContent=t("lockErrWrong")}});
+  });
+  $("#passInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("#passUnlockBtn").click()});
+  $("#passConfirm").addEventListener("keydown",function(e){if(e.key==="Enter")$("#passSetBtn").click()});
+}
+/* ============ supabase settings ============ */
+if(adminMode){$("#sbUrl").value=store.get("uzg_sb_url","")||SB_DEFAULT_URL;$("#sbKey").value=store.get("uzg_sb_key","")||SB_DEFAULT_KEY}
+function sbStatusRender(){var el=$("#sbStatus");if(el)el.textContent=sbMode?(lang==="ja"?"接続中：Supabase共有モード（プロジェクト uzg472-amida）。参加状況と横線は全員にリアルタイムで反映されます。":"Connected: Supabase shared mode (project uzg472-amida). Entries and rungs sync to everyone in real time."):t("sbNone");var lm=$("#liveMode");if(lm){lm.textContent=sbMode?"● SHARED MODE — Supabase Realtime":"● DEMO MODE — this device only";lm.style.color=sbMode?"#37d99a":"var(--faint)"}}
+if(adminMode){$("#sbBtn").addEventListener("click",function(){var u=$("#sbUrl").value.trim(),k=$("#sbKey").value.trim();store.set("uzg_sb_url",u===SB_DEFAULT_URL?"":u);store.set("uzg_sb_key",k===SB_DEFAULT_KEY?"":k);sbMode=false;if(sbChannel){try{sbChannel.close()}catch(e){}sbChannel=null}sbInit();toast(lang==="ja"?"接続設定を保存しました":"Settings saved")})}
+/* ============ theme & language ============ */
+var theme=store.get("uzg_theme","dark");document.documentElement.setAttribute("data-theme",theme==="light"?"light":"dark");
+$("#themeBtn").addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",cur);store.set("uzg_theme",cur)});
+var langSel=$("#langSel");LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=l[1];langSel.appendChild(o)});langSel.value=lang;
+langSel.addEventListener("change",function(){lang=this.value;store.set("uzg_lang",lang);applyI18n();renderAll();sbStatusRender();if(adminMode&&!adminUnlocked)setupLock()});
+/* ============ init & auto-finalize timer ============ */
+$("#nameInput").value=store.get("uzg_name","");
+applyI18n();fillForm();renderAll();sbStatusRender();sbInit();
+var lastStatus=statusOf();
+setInterval(function(){var st=statusOf();if(st==="closed"&&!state.lottery.finalized){finalize(true)}if(st!==lastStatus){lastStatus=st;renderAll()}if(sbMode&&sbLotteryId){sbReload().catch(function(){})}},5000);
+</script>
+</body>
+</html>
